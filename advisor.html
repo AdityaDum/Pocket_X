@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket X — Advisor Bot &amp; Card Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Navigation -->
+    <header class="topbar">
+      <a href="./index.html" class="brand brand-link">
+        <div class="brand-logo" aria-hidden="true">PX</div>
+        <div>
+          <h1 class="brand-title">Pocket X</h1>
+          <p class="brand-subtitle">Spend less of your own money — pick the highest-perk card every time</p>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link">Welcome</a>
+        <a href="./advisor.html" class="nav-link is-active">Advisor Bot</a>
+        <a href="./cards.html" class="nav-link">Card Vault</a>
+        <a href="./perks.html" class="nav-link">Perks &amp; Simulator</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="wallet-pill" title="Cards currently in your wallet">
+          <span class="pulse-dot"></span>
+          <span id="walletCountLabel">0 cards in wallet</span>
+        </div>
+        <select id="presetWalletSelect" class="select-compact" aria-label="Load sample wallet">
+          <option value="">Load sample wallet...</option>
+          <option value="starter">Starter Wallet (HDFC Millennia + Amex MRCC + SBI Cashback)</option>
+          <option value="premium">Travel &amp; Dining Pro (HDFC Infinia + Amex Plat Travel + Axis Atlas)</option>
+          <option value="everyday">Everyday Saver (ICICI Amazon Pay + Axis Ace + HDFC Regalia Gold)</option>
+        </select>
+        <button id="clearWalletBtn" class="btn btn-ghost btn-sm" type="button">Clear Wallet</button>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Workspace -->
+    <main class="workspace">
+      <!-- Left Column: Card Wallet & Input -->
+      <section class="panel wallet-panel" aria-label="Your Credit Card Wallet">
+        <div class="panel-header">
+          <div>
+            <h2>Your Card Wallet</h2>
+            <p class="muted">Add the cards you hold by name &amp; type so the bot compares only your cards.</p>
+          </div>
+        </div>
+
+        <!-- Quick Add Card Form -->
+        <form id="addCardForm" class="card-form" autocomplete="off">
+          <div class="form-row">
+            <div class="field field-grow">
+              <label for="cardNameInput">Card Name</label>
+              <div class="autocomplete-wrap">
+                <input
+                  id="cardNameInput"
+                  type="text"
+                  placeholder="e.g. HDFC Infinia, Amex MRCC, SBI Cashback..."
+                  required
+                />
+                <div id="cardSuggestions" class="suggestions-dropdown hidden" role="listbox"></div>
+              </div>
+            </div>
+
+            <div class="field field-type">
+              <label for="cardTypeSelect">Card Type / Network</label>
+              <select id="cardTypeSelect" required>
+                <option value="Amex">Amex</option>
+                <option value="Visa">Visa</option>
+                <option value="Mastercard">Mastercard</option>
+                <option value="Diners Club">Diners Club</option>
+                <option value="RuPay">RuPay</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="cardIssuerInput">Bank / Issuer</label>
+              <input id="cardIssuerInput" type="text" placeholder="e.g. HDFC, Amex, Axis, SBI, ICICI" />
+            </div>
+            <div class="field">
+              <label for="cardFocusSelect">Card Tier / Perk Type</label>
+              <select id="cardFocusSelect">
+                <option value="Rewards & Points">Rewards &amp; Points</option>
+                <option value="Cashback">Cashback</option>
+                <option value="Travel & Lounge">Travel &amp; Lounge</option>
+                <option value="Dining & Lifestyle">Dining &amp; Lifestyle</option>
+                <option value="Co-Branded Shopping">Co-Branded Shopping</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Collapsible Custom Perks (auto-filled when selecting known card, editable for custom cards) -->
+          <details id="customPerksDetails" class="custom-perks">
+            <summary>Customize cashback, bonus points &amp; memberships (optional)</summary>
+            <div class="custom-perks-grid">
+              <div class="field">
+                <label for="baseRateInput">Base Return (%)</label>
+                <input id="baseRateInput" type="number" step="0.1" min="0" max="30" placeholder="1.5" />
+              </div>
+              <div class="field">
+                <label for="flightRateInput">Flights / Travel (%)</label>
+                <input id="flightRateInput" type="number" step="0.1" min="0" max="40" placeholder="5.0" />
+              </div>
+              <div class="field">
+                <label for="diningRateInput">Dining / Restaurants (%)</label>
+                <input id="diningRateInput" type="number" step="0.1" min="0" max="40" placeholder="5.0" />
+              </div>
+              <div class="field">
+                <label for="onlineRateInput">Online Shopping (%)</label>
+                <input id="onlineRateInput" type="number" step="0.1" min="0" max="40" placeholder="5.0" />
+              </div>
+              <div class="field field-span-2">
+                <label for="membershipInput">Golden Membership / Allowances</label>
+                <input id="membershipInput" type="text" placeholder="e.g. Taj Stay, Club Marriott, 8 Lounge Visits, Fuel Waiver" />
+              </div>
+            </div>
+          </details>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">+ Add Card to Wallet</button>
+          </div>
+        </form>
+
+        <!-- Quick Popular Card Chips -->
+        <div class="quick-chips-block">
+          <span class="chips-label">Popular quick-add:</span>
+          <div id="popularChips" class="chips-list"></div>
+        </div>
+
+        <!-- Wallet Cards List -->
+        <div id="walletList" class="wallet-list"></div>
+      </section>
+
+      <!-- Right Column: Pocket X Bot & Verdict -->
+      <section class="panel bot-panel" aria-label="Pocket X Advisor Bot">
+        <div class="panel-header bot-header">
+          <div>
+            <h2>Pocket X Bot</h2>
+            <p class="muted">Tell me what you're paying for — or paste your cards &amp; spend in plain English.</p>
+          </div>
+          <span class="bot-badge">Instant Perks Engine</span>
+        </div>
+
+        <!-- Structured Quick Payment Check -->
+        <form id="quickCheckForm" class="quick-check-bar">
+          <div class="field">
+            <label for="spendCategorySelect">Payment For</label>
+            <select id="spendCategorySelect">
+              <option value="flights">Flights</option>
+              <option value="dining">Restaurants &amp; Dining</option>
+              <option value="hotels">Hotels &amp; Stays</option>
+              <option value="jewellery">Jewellery &amp; Luxury</option>
+              <option value="shopping">Online Shopping</option>
+              <option value="groceries">Groceries &amp; Food Delivery</option>
+              <option value="utilities">Bills &amp; Utilities</option>
+              <option value="fuel">Fuel</option>
+              <option value="international">International Spend</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="spendAmountInput">Amount (₹)</label>
+            <input id="spendAmountInput" type="number" min="1" step="100" value="5000" />
+          </div>
+
+          <div class="field field-grow">
+            <label for="merchantInput">Merchant / Platform (optional)</label>
+            <input id="merchantInput" type="text" placeholder="e.g. IndiGo, Zomato, Tanishq, Taj" />
+          </div>
+
+          <button type="submit" class="btn btn-accent">Find Best Card</button>
+        </form>
+
+        <!-- Quick Scenario Prompts -->
+        <div class="scenario-chips">
+          <button type="button" class="chip-btn" data-prompt="Paying ₹18,000 for IndiGo flights">✈️ ₹18,000 Flights</button>
+          <button type="button" class="chip-btn" data-prompt="Dinner at a restaurant for ₹4,200">🍽️ ₹4,200 Restaurant</button>
+          <button type="button" class="chip-btn" data-prompt="Buying gold jewellery at Tanishq for ₹50,000">💎 ₹50,000 Jewellery</button>
+          <button type="button" class="chip-btn" data-prompt="Booking a luxury hotel stay for ₹25,000">🏨 ₹25,000 Hotel</button>
+          <button type="button" class="chip-btn" data-prompt="Shopping on Amazon for ₹12,000">📦 ₹12,000 Amazon</button>
+        </div>
+
+        <!-- Recommendation Spotlight -->
+        <div id="verdictSpotlight" class="verdict-spotlight hidden"></div>
+
+        <!-- Bot Conversation Feed -->
+        <div id="chatMessages" class="chat-feed" aria-live="polite"></div>
+
+        <!-- Bot Input Box -->
+        <form id="botChatForm" class="chat-input-bar">
+          <input
+            id="botChatInput"
+            type="text"
+            placeholder='Try: "Which card for ₹12,000 flight?" or "Add HDFC Regalia Gold (Mastercard)"'
+            required
+          />
+          <button type="submit" class="btn btn-primary">Ask Bot</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

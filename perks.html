@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket X — Perks Guide &amp; Annual Savings Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="topbar">
+      <a href="./index.html" class="brand brand-link">
+        <div class="brand-logo" aria-hidden="true">PX</div>
+        <div>
+          <h1 class="brand-title">Pocket X</h1>
+          <p class="brand-subtitle">See how much of your annual lifestyle gets funded by card rewards</p>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link">Welcome</a>
+        <a href="./advisor.html" class="nav-link">Advisor Bot</a>
+        <a href="./cards.html" class="nav-link">Card Vault</a>
+        <a href="./perks.html" class="nav-link is-active">Perks &amp; Simulator</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="./advisor.html" class="wallet-pill wallet-pill-link">
+          <span class="pulse-dot"></span>
+          <span id="navWalletCount">0 cards in wallet</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="page-banner">
+      <div>
+        <span class="section-kicker">Lifestyle Funding Calculator</span>
+        <h2>Annual Perks &amp; Savings Simulator</h2>
+        <p class="muted">Adjust your monthly spend across flights, hotels, dining, jewellery, and shopping to see how much your current Pocket X wallet saves you every year.</p>
+      </div>
+      <a href="./advisor.html" class="btn btn-accent">Ask Advisor Bot →</a>
+    </section>
+
+    <section class="sim-layout">
+      <div class="panel">
+        <h3>Your Monthly Expenditure</h3>
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="simFlights">✈️ Flights &amp; Airfare</label>
+            <strong id="valFlights">₹10,000/mo</strong>
+          </div>
+          <input id="simFlights" type="range" min="0" max="60000" step="1000" value="10000" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="simHotels">🏨 Hotels &amp; Stays</label>
+            <strong id="valHotels">₹8,000/mo</strong>
+          </div>
+          <input id="simHotels" type="range" min="0" max="60000" step="1000" value="8000" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="simDining">🍽️ Restaurants &amp; Dining</label>
+            <strong id="valDining">₹7,000/mo</strong>
+          </div>
+          <input id="simDining" type="range" min="0" max="40000" step="500" value="7000" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="simJewellery">💎 Jewellery &amp; Luxury</label>
+            <strong id="valJewellery">₹10,000/mo</strong>
+          </div>
+          <input id="simJewellery" type="range" min="0" max="100000" step="2000" value="10000" />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="simShopping">🛍️ Online Shopping</label>
+            <strong id="valShopping">₹12,000/mo</strong>
+          </div>
+          <input id="simShopping" type="range" min="0" max="80000" step="1000" value="12000" />
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Projected Annual Funding From Your Wallet</h3>
+        <div class="sim-stats-grid">
+          <div class="sim-stat-card">
+            <span class="muted">Total Annual Spend</span>
+            <strong id="simTotalSpend">₹0</strong>
+          </div>
+          <div class="sim-stat-card is-highlight">
+            <span class="muted">Smart Wallet Rewards</span>
+            <strong id="simSmartSavings">₹0</strong>
+          </div>
+          <div class="sim-stat-card">
+            <span class="muted">Basic 1% Card Return</span>
+            <strong id="simBaselineSavings">₹0</strong>
+          </div>
+          <div class="sim-stat-card is-gold">
+            <span class="muted">Extra Funded by Pocket X</span>
+            <strong id="simExtraGain">+₹0</strong>
+          </div>
+        </div>
+
+        <div id="simBreakdown" class="sim-breakdown"></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div><strong>Pocket X</strong> — Maximize every payment with the right card.</div>
+      <div class="footer-links">
+        <a href="./index.html">Welcome</a>
+        <a href="./advisor.html">Advisor Bot</a>
+        <a href="./cards.html">Card Vault</a>
+        <a href="./perks.html">Perks &amp; Simulator</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/perksPage.js"></script>
+</body>
+</html>

@@ -3,205 +3,244 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pocket X — Smart Credit Card Advisor Bot</title>
+  <title>Pocket X — Welcome | Spend Less, Fund More With Smart Card Perks</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header -->
+  <div class="site-wrapper">
+    <!-- Unified Multi-Page Navigation -->
     <header class="topbar">
-      <div class="brand">
+      <a href="./index.html" class="brand brand-link">
         <div class="brand-logo" aria-hidden="true">PX</div>
         <div>
           <h1 class="brand-title">Pocket X</h1>
-          <p class="brand-subtitle">Spend less of your own money — pick the highest-perk card every time</p>
+          <p class="brand-subtitle">Smart Credit Card Perks &amp; Expenditure Advisor</p>
         </div>
-      </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link is-active">Welcome</a>
+        <a href="./advisor.html" class="nav-link">Advisor Bot</a>
+        <a href="./cards.html" class="nav-link">Card Vault</a>
+        <a href="./perks.html" class="nav-link">Perks &amp; Simulator</a>
+      </nav>
 
       <div class="topbar-actions">
-        <div class="wallet-pill" title="Cards currently in your wallet">
+        <a href="./advisor.html" class="wallet-pill wallet-pill-link" title="Open your card wallet in Advisor Bot">
           <span class="pulse-dot"></span>
-          <span id="walletCountLabel">0 cards in wallet</span>
-        </div>
-        <select id="presetWalletSelect" class="select-compact" aria-label="Load sample wallet">
-          <option value="">Load sample wallet...</option>
-          <option value="starter">Starter Wallet (HDFC Millennia + Amex MRCC + SBI Cashback)</option>
-          <option value="premium">Travel &amp; Dining Pro (HDFC Infinia + Amex Plat Travel + Axis Atlas)</option>
-          <option value="everyday">Everyday Saver (ICICI Amazon Pay + Axis Ace + HDFC Regalia Gold)</option>
-        </select>
-        <button id="clearWalletBtn" class="btn btn-ghost btn-sm" type="button">Clear Wallet</button>
+          <span id="navWalletCount">0 cards in wallet</span>
+        </a>
       </div>
     </header>
 
-    <!-- Main Two-Column Workspace -->
-    <main class="workspace">
-      <!-- Left Column: Card Wallet & Input -->
-      <section class="panel wallet-panel" aria-label="Your Credit Card Wallet">
-        <div class="panel-header">
-          <div>
-            <h2>Your Card Wallet</h2>
-            <p class="muted">Add the cards you hold by name &amp; type so the bot compares only your cards.</p>
-          </div>
+    <!-- Animated Welcome Hero with Symbolic Background (Airplanes, Hotels, Jewellery) + Interactive Coins/Notes Canvas -->
+    <section id="welcomeHero" class="welcome-hero">
+      <!-- Symbolic Illustrated Background Scene -->
+      <div class="hero-scene" aria-hidden="true">
+        <!-- Airplane & Golden Flight Path -->
+        <svg class="scene-layer scene-airplane" data-parallax="18" viewBox="0 0 600 220" fill="none">
+          <path d="M24 175 C 165 130, 320 45, 555 58" stroke="url(#flightTrail)" stroke-width="2.5" stroke-dasharray="7 7" />
+          <g transform="translate(472, 26) rotate(-10)">
+            <path d="M52 24 L94 12 L88 26 L56 34 L68 58 L54 60 L38 38 L18 43 L14 55 L4 56 L8 38 L0 30 L12 26 L22 30 L42 25 L26 2 L40 0 Z" fill="url(#planeBody)" />
+            <circle cx="76" cy="21" r="2.2" fill="#fef08a" />
+          </g>
+          <defs>
+            <linearGradient id="flightTrail" x1="24" y1="175" x2="555" y2="58" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#10b981" stop-opacity="0.1" />
+              <stop offset="0.55" stop-color="#f59e0b" stop-opacity="0.65" />
+              <stop offset="1" stop-color="#fef08a" stop-opacity="0.95" />
+            </linearGradient>
+            <linearGradient id="planeBody" x1="0" y1="0" x2="94" y2="60" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f8fafc" />
+              <stop offset="1" stop-color="#94a3b8" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- Luxury Hotel Skyline & Resort -->
+        <svg class="scene-layer scene-hotels" data-parallax="12" viewBox="0 0 460 320" fill="none">
+          <rect x="24" y="130" width="96" height="175" rx="8" fill="#131e33" stroke="rgba(245,158,11,0.35)" />
+          <rect x="132" y="65" width="142" height="240" rx="10" fill="#16243d" stroke="rgba(16,185,129,0.42)" />
+          <rect x="164" y="38" width="78" height="28" rx="6" fill="#1b2d4a" stroke="rgba(245,158,11,0.45)" />
+          <text x="203" y="57" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700" font-family="Space Grotesk, sans-serif">HOTEL ★</text>
+          <rect x="288" y="108" width="114" height="197" rx="8" fill="#111b2e" stroke="rgba(99,102,241,0.38)" />
+          <!-- Warm glowing hotel windows -->
+          <g fill="#f59e0b" fill-opacity="0.62">
+            <rect x="42" y="152" width="18" height="12" rx="2" />
+            <rect x="76" y="152" width="18" height="12" rx="2" />
+            <rect x="42" y="180" width="18" height="12" rx="2" />
+            <rect x="76" y="180" width="18" height="12" rx="2" />
+            <rect x="42" y="208" width="18" height="12" rx="2" />
+            <rect x="76" y="208" width="18" height="12" rx="2" />
+            <rect x="154" y="92" width="22" height="14" rx="2" />
+            <rect x="192" y="92" width="22" height="14" rx="2" />
+            <rect x="230" y="92" width="22" height="14" rx="2" />
+            <rect x="154" y="122" width="22" height="14" rx="2" />
+            <rect x="192" y="122" width="22" height="14" rx="2" />
+            <rect x="230" y="122" width="22" height="14" rx="2" />
+            <rect x="154" y="152" width="22" height="14" rx="2" />
+            <rect x="230" y="152" width="22" height="14" rx="2" />
+          </g>
+          <g fill="#6ee7b7" fill-opacity="0.45">
+            <rect x="308" y="130" width="20" height="14" rx="2" />
+            <rect x="342" y="130" width="20" height="14" rx="2" />
+            <rect x="308" y="160" width="20" height="14" rx="2" />
+            <rect x="342" y="160" width="20" height="14" rx="2" />
+            <rect x="308" y="190" width="20" height="14" rx="2" />
+          </g>
+          <path d="M180 305 L180 264 C180 252 226 252 226 264 L226 305 Z" fill="#f59e0b" fill-opacity="0.32" />
+        </svg>
+
+        <!-- Jewellery: Diamond & Gold Ring Motifs -->
+        <svg class="scene-layer scene-jewellery" data-parallax="22" viewBox="0 0 360 320" fill="none">
+          <!-- Faceted Diamond -->
+          <g transform="translate(135, 36)">
+            <polygon points="48,0 132,0 168,46 90,140 12,46" fill="url(#diamondGrad)" stroke="#bae6fd" stroke-width="2" />
+            <polyline points="12,46 168,46" stroke="#e0f2fe" stroke-opacity="0.7" stroke-width="1.5" />
+            <polyline points="48,0 64,46 90,140 116,46 132,0" stroke="#e0f2fe" stroke-opacity="0.65" stroke-width="1.4" />
+            <circle cx="24" cy="14" r="3" fill="#fef08a" />
+            <circle cx="158" cy="18" r="2.5" fill="#6ee7b7" />
+          </g>
+          <!-- Gold Ring -->
+          <g transform="translate(42, 168)">
+            <ellipse cx="70" cy="70" rx="54" ry="44" stroke="url(#goldRing)" stroke-width="12" />
+            <polygon points="70,6 92,28 70,46 48,28" fill="#fef08a" stroke="#f59e0b" stroke-width="2" />
+          </g>
+          <defs>
+            <linearGradient id="diamondGrad" x1="12" y1="0" x2="168" y2="140" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38bdf8" stop-opacity="0.55" />
+              <stop offset="0.5" stop-color="#818cf8" stop-opacity="0.45" />
+              <stop offset="1" stop-color="#10b981" stop-opacity="0.35" />
+            </linearGradient>
+            <linearGradient id="goldRing" x1="16" y1="26" x2="124" y2="114" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fef08a" />
+              <stop offset="0.5" stop-color="#f59e0b" />
+              <stop offset="1" stop-color="#b45309" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Interactive Movable Coins, Dollars & Notes Rain Canvas -->
+      <canvas id="wealthCanvas" class="wealth-canvas"></canvas>
+
+      <!-- Hero Foreground Content -->
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span>✨ Interactive Wealth &amp; Card Perks Engine</span>
+        </div>
+        <h2 class="hero-headline">
+          Let Your Cards Fund Your <span class="text-gradient">Flights, Hotels &amp; Luxury</span>
+        </h2>
+        <p class="hero-copy">
+          Every rupee you swipe should return cashback, bonus points, golden memberships, or lounge &amp; stay allowances.
+          <strong>Pocket X</strong> analyzes the cards in your wallet and tells you instantly which card pays for your lifestyle—so you spend less of your own money.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="./advisor.html" class="btn btn-primary btn-lg">Open Pocket X Bot →</a>
+          <a href="./cards.html" class="btn btn-accent btn-lg">Browse Card Vault</a>
+          <a href="./perks.html" class="btn btn-ghost btn-lg">Annual Savings Simulator</a>
         </div>
 
-        <!-- Quick Add Card Form -->
-        <form id="addCardForm" class="card-form" autocomplete="off">
-          <div class="form-row">
-            <div class="field field-grow">
-              <label for="cardNameInput">Card Name</label>
-              <div class="autocomplete-wrap">
-                <input
-                  id="cardNameInput"
-                  type="text"
-                  placeholder="e.g. HDFC Infinia, Amex MRCC, SBI Cashback..."
-                  required
-                />
-                <div id="cardSuggestions" class="suggestions-dropdown hidden" role="listbox"></div>
-              </div>
-            </div>
-
-            <div class="field field-type">
-              <label for="cardTypeSelect">Card Type / Network</label>
-              <select id="cardTypeSelect" required>
-                <option value="Amex">Amex</option>
-                <option value="Visa">Visa</option>
-                <option value="Mastercard">Mastercard</option>
-                <option value="Diners Club">Diners Club</option>
-                <option value="RuPay">RuPay</option>
-              </select>
-            </div>
+        <div class="canvas-controls">
+          <span class="canvas-hint">Move your cursor or click anywhere to scatter coins, dollars &amp; notes</span>
+          <div class="canvas-btn-group">
+            <button id="toggleRainBtn" type="button" class="btn btn-ghost btn-sm">Pause Rain</button>
+            <button id="burstRainBtn" type="button" class="btn btn-ghost btn-sm">Make It Rain ✨</button>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="form-row">
-            <div class="field">
-              <label for="cardIssuerInput">Bank / Issuer</label>
-              <input id="cardIssuerInput" type="text" placeholder="e.g. HDFC, Amex, Axis, SBI, ICICI" />
-            </div>
-            <div class="field">
-              <label for="cardFocusSelect">Card Tier / Perk Type</label>
-              <select id="cardFocusSelect">
-                <option value="Rewards & Points">Rewards &amp; Points</option>
-                <option value="Cashback">Cashback</option>
-                <option value="Travel & Lounge">Travel &amp; Lounge</option>
-                <option value="Dining & Lifestyle">Dining &amp; Lifestyle</option>
-                <option value="Co-Branded Shopping">Co-Branded Shopping</option>
-              </select>
-            </div>
-          </div>
+    <!-- Symbolic Meaning Section: Why Pocket X -->
+    <section class="section-block">
+      <div class="section-heading">
+        <span class="section-kicker">Why Pocket X Exists</span>
+        <h2>Turn Everyday Swipes Into Funded Experiences</h2>
+        <p class="muted">
+          Instead of paying full cash out of pocket, route each payment to the card that unlocks the highest rewards, milestone vouchers, and tier privileges.
+        </p>
+      </div>
 
-          <!-- Collapsible Custom Perks (auto-filled when selecting known card, editable for custom cards) -->
-          <details id="customPerksDetails" class="custom-perks">
-            <summary>Customize cashback, bonus points &amp; memberships (optional)</summary>
-            <div class="custom-perks-grid">
-              <div class="field">
-                <label for="baseRateInput">Base Return (%)</label>
-                <input id="baseRateInput" type="number" step="0.1" min="0" max="30" placeholder="1.5" />
-              </div>
-              <div class="field">
-                <label for="flightRateInput">Flights / Travel (%)</label>
-                <input id="flightRateInput" type="number" step="0.1" min="0" max="40" placeholder="5.0" />
-              </div>
-              <div class="field">
-                <label for="diningRateInput">Dining / Restaurants (%)</label>
-                <input id="diningRateInput" type="number" step="0.1" min="0" max="40" placeholder="5.0" />
-              </div>
-              <div class="field">
-                <label for="onlineRateInput">Online Shopping (%)</label>
-                <input id="onlineRateInput" type="number" step="0.1" min="0" max="40" placeholder="5.0" />
-              </div>
-              <div class="field field-span-2">
-                <label for="membershipInput">Golden Membership / Allowances</label>
-                <input id="membershipInput" type="text" placeholder="e.g. Taj Stay, Club Marriott, 8 Lounge Visits, Fuel Waiver" />
-              </div>
-            </div>
-          </details>
+      <div class="pillars-grid">
+        <a href="./advisor.html?category=flights&amount=18000&merchant=IndiGo" class="pillar-card">
+          <div class="pillar-icon">✈️</div>
+          <h3>Flights Funded by Points</h3>
+          <p>Use SmartBuy 5X–10X multipliers or airline transfer miles (HDFC Infinia, Axis Atlas, Amex Plat Travel) to earn up to 16.5% back on airfare.</p>
+          <span class="pillar-cta">Check best flight card →</span>
+        </a>
 
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">+ Add Card to Wallet</button>
-          </div>
-        </form>
+        <a href="./advisor.html?category=hotels&amount=25000&merchant=Taj" class="pillar-card">
+          <div class="pillar-icon">🏨</div>
+          <h3>Luxury Hotels &amp; Taj Stays</h3>
+          <p>Unlock complimentary Taj Experiences vouchers, Club Marriott dining &amp; room perks, and up to 33% portal return on hotel bookings.</p>
+          <span class="pillar-cta">Check best hotel card →</span>
+        </a>
 
-        <!-- Quick Popular Card Chips -->
-        <div class="quick-chips-block">
-          <span class="chips-label">Popular quick-add:</span>
-          <div id="popularChips" class="chips-list"></div>
+        <a href="./advisor.html?category=jewellery&amount=50000&merchant=Tanishq" class="pillar-card">
+          <div class="pillar-icon">💎</div>
+          <h3>Jewellery &amp; High-Value Milestones</h3>
+          <p>Turn big jewellery &amp; luxury purchases into ₹10k+ milestone bonuses or 5% Tanishq NeuCoins instead of earning 0% on generic cards.</p>
+          <span class="pillar-cta">Check best jewellery card →</span>
+        </a>
+
+        <a href="./advisor.html?category=dining&amount=4200&merchant=Zomato" class="pillar-card">
+          <div class="pillar-icon">🍽️</div>
+          <h3>Dining &amp; Golden Memberships</h3>
+          <p>Capture up to 10% accelerated dining cashback, Swiggy One, Amex Gold Collection vouchers, and priority airport lounge access.</p>
+          <span class="pillar-cta">Check best dining card →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Detailed How It Works Walkthrough -->
+    <section class="section-block">
+      <div class="section-heading">
+        <span class="section-kicker">Three Simple Steps</span>
+        <h2>How Pocket X Protects Your Pocket</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Add Your Cards by Name &amp; Type</h3>
+          <p>Select from 15+ Amex, HDFC, Axis, SBI, ICICI, HSBC &amp; Chase cards or add your own custom card with Visa, Mastercard, Amex, Diners, or RuPay perks.</p>
+          <a href="./cards.html" class="step-link">Explore Card Vault →</a>
         </div>
 
-        <!-- Wallet Cards List -->
-        <div id="walletList" class="wallet-list"></div>
-      </section>
-
-      <!-- Right Column: Pocket X Bot & Verdict -->
-      <section class="panel bot-panel" aria-label="Pocket X Advisor Bot">
-        <div class="panel-header bot-header">
-          <div>
-            <h2>Pocket X Bot</h2>
-            <p class="muted">Tell me what you're paying for — or paste your cards &amp; spend in plain English.</p>
-          </div>
-          <span class="bot-badge">Instant Perks Engine</span>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Tell the Bot What You're Buying</h3>
+          <p>Type naturally (e.g. <em>"Paying ₹18,000 for IndiGo flights"</em>) or pick a category &amp; amount. Pocket X checks base rates, portals, and merchant boosts.</p>
+          <a href="./advisor.html" class="step-link">Try Pocket X Bot →</a>
         </div>
 
-        <!-- Structured Quick Payment Check -->
-        <form id="quickCheckForm" class="quick-check-bar">
-          <div class="field">
-            <label for="spendCategorySelect">Payment For</label>
-            <select id="spendCategorySelect">
-              <option value="flights">Flights</option>
-              <option value="dining">Restaurants &amp; Dining</option>
-              <option value="hotels">Hotels &amp; Stays</option>
-              <option value="shopping">Online Shopping</option>
-              <option value="groceries">Groceries &amp; Food Delivery</option>
-              <option value="utilities">Bills &amp; Utilities</option>
-              <option value="fuel">Fuel</option>
-              <option value="international">International Spend</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="spendAmountInput">Amount (₹)</label>
-            <input id="spendAmountInput" type="number" min="1" step="100" value="5000" />
-          </div>
-
-          <div class="field field-grow">
-            <label for="merchantInput">Merchant / Platform (optional)</label>
-            <input id="merchantInput" type="text" placeholder="e.g. IndiGo, Zomato, Amazon, Taj" />
-          </div>
-
-          <button type="submit" class="btn btn-accent">Find Best Card</button>
-        </form>
-
-        <!-- Quick Scenario Prompts -->
-        <div class="scenario-chips">
-          <button type="button" class="chip-btn" data-prompt="Paying ₹18,000 for IndiGo flights">✈️ ₹18,000 Flights</button>
-          <button type="button" class="chip-btn" data-prompt="Dinner at a restaurant for ₹4,200">🍽️ ₹4,200 Restaurant</button>
-          <button type="button" class="chip-btn" data-prompt="Ordering groceries and food on Swiggy for ₹1,800">🛒 ₹1,800 Swiggy/Groceries</button>
-          <button type="button" class="chip-btn" data-prompt="Booking a luxury hotel stay for ₹25,000">🏨 ₹25,000 Hotel</button>
-          <button type="button" class="chip-btn" data-prompt="Shopping on Amazon for ₹12,000">📦 ₹12,000 Amazon</button>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Swipe the Winner &amp; Keep the Perks</h3>
+          <p>See exact estimated ₹ savings, why the top card beats every other card in your wallet, and which memberships or lounge allowances get triggered.</p>
+          <a href="./perks.html" class="step-link">Run Savings Simulator →</a>
         </div>
+      </div>
+    </section>
 
-        <!-- Recommendation Spotlight -->
-        <div id="verdictSpotlight" class="verdict-spotlight hidden"></div>
-
-        <!-- Bot Conversation Feed -->
-        <div id="chatMessages" class="chat-feed" aria-live="polite"></div>
-
-        <!-- Bot Input Box -->
-        <form id="botChatForm" class="chat-input-bar">
-          <input
-            id="botChatInput"
-            type="text"
-            placeholder='Try: "Which card for ₹12,000 flight?" or "Add HDFC Regalia Gold (Mastercard)"'
-            required
-          />
-          <button type="submit" class="btn btn-primary">Ask Bot</button>
-        </form>
-      </section>
-    </main>
+    <footer class="site-footer">
+      <div>
+        <strong>Pocket X</strong> — Built to maximize cashbacks, bonus points, golden memberships &amp; travel allowances.
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Welcome</a>
+        <a href="./advisor.html">Advisor Bot</a>
+        <a href="./cards.html">Card Vault</a>
+        <a href="./perks.html">Perks &amp; Simulator</a>
+      </div>
+    </footer>
   </div>
 
-  <script type="module" src="./src/app.js"></script>
+  <script type="module" src="./src/welcomePage.js"></script>
 </body>
 </html>

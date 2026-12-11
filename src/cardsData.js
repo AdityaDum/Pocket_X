@@ -5,6 +5,7 @@ export const CATEGORY_META = {
   shopping: { label: 'Online Shopping', icon: '🛍️' },
   groceries: { label: 'Groceries & Food Delivery', icon: '🛒' },
   utilities: { label: 'Bills & Utilities', icon: '⚡' },
+  jewellery: { label: 'Jewellery & Luxury', icon: '💎' },
   fuel: { label: 'Fuel', icon: '⛽' },
   international: { label: 'International Spend', icon: '🌍' }
 };
@@ -24,6 +25,7 @@ export const CARD_CATALOG = [
       shopping: 16.5,
       groceries: 6.6,
       utilities: 3.3,
+      jewellery: 3.3,
       fuel: 0,
       international: 3.3
     },
@@ -54,6 +56,7 @@ export const CARD_CATALOG = [
       shopping: 10.0,
       groceries: 6.6,
       utilities: 3.3,
+      jewellery: 4.5,
       fuel: 0,
       international: 3.3
     },
@@ -81,6 +84,7 @@ export const CARD_CATALOG = [
       shopping: 6.5,
       groceries: 2.0,
       utilities: 1.3,
+      jewellery: 2.0,
       fuel: 0,
       international: 1.3
     },
@@ -108,6 +112,7 @@ export const CARD_CATALOG = [
       shopping: 5.0,
       groceries: 5.0,
       utilities: 1.0,
+      jewellery: 1.0,
       fuel: 0,
       international: 1.0
     },
@@ -137,15 +142,17 @@ export const CARD_CATALOG = [
       shopping: 5.0,
       groceries: 5.0,
       utilities: 5.0,
+      jewellery: 5.0,
       fuel: 0,
       international: 1.5
     },
-    memberships: ['NeuPass Tier Benefits across Taj, Air India, BigBasket & 1mg'],
-    allowances: ['5% NeuCoins on Tata Neu app (BigBasket, Air India, Taj, Croma)', '1.5% NeuCoins on UPI merchant payments (RuPay)', '8 domestic + 4 international lounges/yr'],
+    memberships: ['NeuPass Tier Benefits across Taj, Tanishq, Air India, BigBasket & 1mg'],
+    allowances: ['5% NeuCoins on Tata Neu & Tanishq jewellery (1 NeuCoin = ₹1)', '1.5% NeuCoins on UPI merchant payments (RuPay)', '8 domestic + 4 international lounges/yr'],
     merchantBoosts: {
       bigbasket: 5.0,
       croma: 5.0,
       taj: 5.0,
+      tanishq: 5.0,
       'air india': 5.0,
       upi: 1.5
     },
@@ -165,6 +172,7 @@ export const CARD_CATALOG = [
       shopping: 4.0,
       groceries: 2.0,
       utilities: 2.0,
+      jewellery: 7.5,
       fuel: 0,
       international: 2.0
     },
@@ -192,6 +200,7 @@ export const CARD_CATALOG = [
       shopping: 4.0,
       groceries: 2.5,
       utilities: 3.5,
+      jewellery: 4.0,
       fuel: 1.0,
       international: 1.5
     },
@@ -218,6 +227,7 @@ export const CARD_CATALOG = [
       shopping: 5.0,
       groceries: 3.0,
       utilities: 2.0,
+      jewellery: 3.0,
       fuel: 1.0,
       international: 2.0
     },
@@ -245,6 +255,7 @@ export const CARD_CATALOG = [
       shopping: 4.0,
       groceries: 4.0,
       utilities: 0,
+      jewellery: 4.0,
       fuel: 0,
       international: 4.0
     },
@@ -273,6 +284,7 @@ export const CARD_CATALOG = [
       shopping: 1.5,
       groceries: 4.0,
       utilities: 5.0,
+      jewellery: 1.5,
       fuel: 1.0,
       international: 1.5
     },
@@ -301,6 +313,7 @@ export const CARD_CATALOG = [
       shopping: 5.0,
       groceries: 5.0,
       utilities: 0,
+      jewellery: 1.0,
       fuel: 0,
       international: 5.0
     },
@@ -330,6 +343,7 @@ export const CARD_CATALOG = [
       shopping: 5.0,
       groceries: 2.0,
       utilities: 2.0,
+      jewellery: 1.0,
       fuel: 1.0,
       international: 1.0
     },
@@ -356,6 +370,7 @@ export const CARD_CATALOG = [
       shopping: 1.5,
       groceries: 10.0,
       utilities: 0,
+      jewellery: 1.5,
       fuel: 0,
       international: 1.5
     },
@@ -384,6 +399,7 @@ export const CARD_CATALOG = [
       shopping: 1.0,
       groceries: 1.0,
       utilities: 1.0,
+      jewellery: 1.0,
       fuel: 0,
       international: 2.0
     },
@@ -408,6 +424,7 @@ export const CARD_CATALOG = [
       shopping: 1.25,
       groceries: 3.75,
       utilities: 1.25,
+      jewellery: 1.25,
       fuel: 1.25,
       international: 3.0
     },
@@ -461,6 +478,7 @@ export function createCustomCard({
       shopping,
       groceries: Math.max(base, dining * 0.8),
       utilities: base,
+      jewellery: focus === 'Rewards & Points' ? Math.max(base, 3.0) : base,
       fuel: 1.0,
       international: focus === 'Travel & Lounge' ? flights * 0.6 : base
     },

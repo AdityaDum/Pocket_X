@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket X — Card Vault &amp; Perks Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="site-wrapper">
+    <header class="topbar">
+      <a href="./index.html" class="brand brand-link">
+        <div class="brand-logo" aria-hidden="true">PX</div>
+        <div>
+          <h1 class="brand-title">Pocket X</h1>
+          <p class="brand-subtitle">Explore credit cards, reward multipliers &amp; golden memberships</p>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="./index.html" class="nav-link">Welcome</a>
+        <a href="./advisor.html" class="nav-link">Advisor Bot</a>
+        <a href="./cards.html" class="nav-link is-active">Card Vault</a>
+        <a href="./perks.html" class="nav-link">Perks &amp; Simulator</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="./advisor.html" class="wallet-pill wallet-pill-link">
+          <span class="pulse-dot"></span>
+          <span id="navWalletCount">0 cards in wallet</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="page-banner">
+      <div>
+        <span class="section-kicker">Card Intelligence Directory</span>
+        <h2>Credit Card Vault</h2>
+        <p class="muted">Compare reward rates across Flights, Hotels, Dining, Jewellery, and Shopping—then add your cards directly into your Pocket X wallet.</p>
+      </div>
+      <a href="./advisor.html" class="btn btn-primary">Compare My Wallet in Bot →</a>
+    </section>
+
+    <section class="panel filter-toolbar">
+      <div class="filter-row">
+        <div class="field field-grow">
+          <label for="vaultSearchInput">Search Cards or Perks</label>
+          <input id="vaultSearchInput" type="text" placeholder="Search HDFC, Amex, Taj, Marriott, lounge, Tanishq..." />
+        </div>
+        <div class="field">
+          <label for="issuerFilter">Bank / Issuer</label>
+          <select id="issuerFilter">
+            <option value="ALL">All Issuers</option>
+            <option value="HDFC">HDFC</option>
+            <option value="Amex">Amex</option>
+            <option value="Axis">Axis</option>
+            <option value="SBI">SBI</option>
+            <option value="ICICI">ICICI</option>
+            <option value="HSBC">HSBC</option>
+            <option value="Chase">Chase</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="networkFilter">Card Network</label>
+          <select id="networkFilter">
+            <option value="ALL">All Networks</option>
+            <option value="Amex">Amex</option>
+            <option value="Visa">Visa</option>
+            <option value="Mastercard">Mastercard</option>
+            <option value="Diners Club">Diners Club</option>
+            <option value="RuPay">RuPay</option>
+          </select>
+        </div>
+      </div>
+      <div id="vaultCountText" class="muted"></div>
+    </section>
+
+    <section id="vaultGrid" class="vault-grid" aria-label="Credit Card Directory"></section>
+
+    <footer class="site-footer">
+      <div><strong>Pocket X</strong> — Card Vault syncs directly with your Advisor Bot wallet.</div>
+      <div class="footer-links">
+        <a href="./index.html">Welcome</a>
+        <a href="./advisor.html">Advisor Bot</a>
+        <a href="./cards.html">Card Vault</a>
+        <a href="./perks.html">Perks &amp; Simulator</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/cardsPage.js"></script>
+</body>
+</html>

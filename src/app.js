@@ -5,8 +5,7 @@ import {
   matchCatalogCard,
   parseSpendScenario
 } from './botEngine.js';
-
-const STORAGE_KEY = 'pocket_x_wallet_v1';
+import { getStoredWallet, initSharedNav, saveStoredWallet, syncNavWalletCount } from './nav.js';
 
 const POPULAR_CHIP_IDS = [
   'hdfc-infinia',
@@ -61,27 +60,12 @@ function escapeHtml(str) {
 }
 
 function saveWallet() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.wallet));
-  } catch {
-    // Ignore storage quota errors in private browsing
-  }
+  saveStoredWallet(state.wallet);
+  syncNavWalletCount();
 }
 
 function loadWallet() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        state.wallet = parsed;
-        return;
-      }
-    }
-  } catch {
-    // Fallback to starter wallet
-  }
-  applyPresetWallet('starter');
+  state.wallet = getStoredWallet();
 }
 
 function applyPresetWallet(presetKey) {
@@ -457,10 +441,20 @@ botChatForm.addEventListener('submit', (e) => {
 });
 
 // Boot
+initSharedNav();
 loadWallet();
 renderAll();
 appendChatMessage(
   'bot',
-  `Welcome to <strong>Pocket X</strong>! Your starter wallet is loaded with 3 cards. Ask me something like <em>"Which card for ₹18,000 IndiGo flight?"</em> or add your own cards by name &amp; type on the left.`
+  `Welcome to <strong>Pocket X</strong>! Your wallet is loaded with ${state.wallet.length} ${state.wallet.length === 1 ? 'card' : 'cards'}. Ask me something like <em>"Which card for ₹18,000 IndiGo flight?"</em> or add your own cards by name &amp; type on the left.`
 );
-runRecommendation({ category: 'flights', amount: 18000, merchant: 'IndiGo' }, null);
+
+const params = new URLSearchParams(window.location.search);
+const initialCategory = params.get('category') && CATEGORY_META[params.get('category')] ? params.get('category') : 'flights';
+const initialAmount = Math.max(1, parseFloat(params.get('amount')) || 18000);
+const initialMerchant = params.get('merchant') || (initialCategory === 'flights' ? 'IndiGo' : '');
+
+spendCategorySelect.value = initialCategory;
+spendAmountInput.value = initialAmount;
+merchantInput.value = initialMerchant;
+runRecommendation({ category: initialCategory, amount: initialAmount, merchant: initialMerchant }, null);

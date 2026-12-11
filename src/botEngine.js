@@ -7,6 +7,7 @@ const CATEGORY_KEYWORDS = [
   { category: 'groceries', terms: ['grocery', 'groceries', 'swiggy', 'blinkit', 'zepto', 'bigbasket', 'instamart', 'supermarket', 'food delivery'] },
   { category: 'shopping', terms: ['amazon', 'flipkart', 'myntra', 'nykaa', 'shopping', 'croma', 'apple', 'electronics', 'clothes', 'online'] },
   { category: 'utilities', terms: ['utility', 'utilities', 'electricity', 'bill', 'bills', 'recharge', 'broadband', 'wifi', 'gas', 'water', 'gpay', 'google pay'] },
+  { category: 'jewellery', terms: ['jewellery', 'jewelry', 'gold', 'diamond', 'ring', 'necklace', 'tanishq', 'kalyan', 'malabar', 'caratlane', 'luxury'] },
   { category: 'fuel', terms: ['fuel', 'petrol', 'diesel', 'pump', 'hpcl', 'bpcl', 'iocl', 'shell'] },
   { category: 'international', terms: ['international', 'foreign', 'forex', 'abroad', 'usd', 'eur', 'gbp', 'overseas', 'dubai', 'europe', 'usa'] }
 ];
@@ -14,7 +15,7 @@ const CATEGORY_KEYWORDS = [
 const KNOWN_MERCHANTS = [
   'smartbuy', 'gyftr', 'amazon', 'flipkart', 'swiggy', 'zomato', 'makemytrip',
   'indigo', 'air india', 'taj', 'marriott', 'bigbasket', 'blinkit', 'zepto',
-  'myntra', 'nykaa', 'croma', 'bookmyshow', 'google pay', 'gpay', 'ola', 'uber', 'hyatt'
+  'myntra', 'nykaa', 'croma', 'bookmyshow', 'google pay', 'gpay', 'ola', 'uber', 'hyatt', 'tanishq'
 ];
 
 export function matchCatalogCard(queryText) {
