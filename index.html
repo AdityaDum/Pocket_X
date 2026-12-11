@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pocket X — Home | Welcome to Project X</title>
+  <link rel="icon" type="image/jpeg" href="./assets/pocket-x-logo-monogram.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -14,10 +15,10 @@
     <!-- Unified Multi-Page Navigation -->
     <header class="topbar">
       <a href="./index.html" class="brand brand-link">
-        <div class="brand-logo" aria-hidden="true">PX</div>
+        <img src="./assets/pocket-x-logo-monogram.jpg" alt="Pocket X Logo" class="brand-logo-img" />
         <div>
           <h1 class="brand-title">Pocket X</h1>
-          <p class="brand-subtitle">Smart Credit Card Advisor</p>
+          <p class="brand-subtitle">Private Card Intelligence</p>
         </div>
       </a>
 
@@ -26,6 +27,7 @@
         <a href="./advisor.html" class="nav-link">Advisor Bot</a>
         <a href="./cards.html" class="nav-link">Card Vault</a>
         <a href="./perks.html" class="nav-link">Perks &amp; Simulator</a>
+        <a href="./logo-studio.html" class="nav-link">Brand Logos</a>
       </nav>
 
       <div class="topbar-actions">
@@ -39,31 +41,27 @@
     <!-- Animated Home Hero: 2 Flying Airplanes + Hotels/Jewellery Scene + Realistic Raining Coins & Notes -->
     <section id="welcomeHero" class="welcome-hero">
       <div class="hero-scene" aria-hidden="true">
-        <!-- Realistic Flying Jet #1 (Left-to-Right High Cruise) -->
+        <!-- Realistic Flying Jet #1 (Left-to-Right High Cruise, Champagne Gold & Deep Crimson Tail) -->
         <svg class="flying-jet jet-one" viewBox="0 0 280 96" fill="none">
           <defs>
             <linearGradient id="contrail1" x1="0" y1="48" x2="145" y2="48" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#f8fafc" stop-opacity="0" />
-              <stop offset="1" stop-color="#e2e8f0" stop-opacity="0.55" />
+              <stop stop-color="#e6c273" stop-opacity="0" />
+              <stop offset="1" stop-color="#faebc0" stop-opacity="0.52" />
             </linearGradient>
             <linearGradient id="fuselage1" x1="120" y1="30" x2="245" y2="62" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#ffffff" />
-              <stop offset="0.65" stop-color="#cbd5e1" />
-              <stop offset="1" stop-color="#64748b" />
+              <stop stop-color="#faebc0" />
+              <stop offset="0.6" stop-color="#d4b166" />
+              <stop offset="1" stop-color="#6e531b" />
             </linearGradient>
           </defs>
-          <!-- Soft Vapor Contrail -->
           <path d="M0 50 Q 75 49, 146 48" stroke="url(#contrail1)" stroke-width="5" stroke-linecap="round" />
-          <path d="M12 54 Q 82 53, 152 52" stroke="url(#contrail1)" stroke-width="2.5" stroke-linecap="round" />
-          <!-- Far Wing & Tail -->
-          <path d="M188 42 L208 20 L216 21 L202 44 Z" fill="#94a3b8" />
-          <path d="M148 45 L136 16 L151 16 L168 44 Z" fill="#059669" />
-          <path d="M146 47 L132 54 L145 54 Z" fill="#64748b" />
-          <!-- Realistic Shaded Fuselage -->
+          <path d="M12 54 Q 82 53, 152 52" stroke="url(#contrail1)" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M188 42 L208 20 L216 21 L202 44 Z" fill="#8f753c" />
+          <path d="M148 45 L136 16 L151 16 L168 44 Z" fill="#9e1b24" />
+          <path d="M146 47 L132 54 L145 54 Z" fill="#7c5d20" />
           <path d="M144 46 C 175 40, 228 40, 256 49 C 263 51.5, 263 54.5, 255 56 C 228 59, 178 58, 144 52 Z" fill="url(#fuselage1)" />
-          <!-- Cockpit & Cabin Windows -->
-          <path d="M244 47.5 L254 49.8 L249 51.5 L242 50 Z" fill="#0f172a" />
-          <g fill="#1e293b" opacity="0.72">
+          <path d="M244 47.5 L254 49.8 L249 51.5 L242 50 Z" fill="#09090b" />
+          <g fill="#18181b" opacity="0.78">
             <rect x="172" y="47" width="3.5" height="2.2" rx="1" />
             <rect x="179" y="47" width="3.5" height="2.2" rx="1" />
             <rect x="186" y="47" width="3.5" height="2.2" rx="1" />
@@ -74,34 +72,30 @@
             <rect x="221" y="47" width="3.5" height="2.2" rx="1" />
             <rect x="228" y="47" width="3.5" height="2.2" rx="1" />
           </g>
-          <!-- Near Swept Wing & Jet Engine -->
-          <path d="M184 53 L156 80 L170 81 L204 54 Z" fill="#e2e8f0" />
-          <ellipse cx="183" cy="61" rx="8" ry="4" fill="#334155" />
-          <ellipse cx="188" cy="61" rx="3" ry="3.5" fill="#94a3b8" />
+          <path d="M184 53 L156 80 L170 81 L204 54 Z" fill="#e6c273" />
+          <ellipse cx="183" cy="61" rx="8" ry="4" fill="#18181b" />
+          <ellipse cx="188" cy="61" rx="3" ry="3.5" fill="#9e1b24" />
         </svg>
 
         <!-- Realistic Flying Jet #2 (Right-to-Left Sweeping Jet) -->
         <svg class="flying-jet jet-two" viewBox="0 0 260 88" fill="none">
           <defs>
             <linearGradient id="contrail2" x1="125" y1="44" x2="260" y2="44" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#fde68a" stop-opacity="0.55" />
-              <stop offset="1" stop-color="#f59e0b" stop-opacity="0" />
+              <stop stop-color="#c82330" stop-opacity="0.48" />
+              <stop offset="1" stop-color="#9e1b24" stop-opacity="0" />
             </linearGradient>
             <linearGradient id="fuselage2" x1="20" y1="30" x2="140" y2="56" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#f8fafc" />
-              <stop offset="0.65" stop-color="#cbd5e1" />
-              <stop offset="1" stop-color="#475569" />
+              <stop stop-color="#fff4d2" />
+              <stop offset="0.62" stop-color="#d4af62" />
+              <stop offset="1" stop-color="#5e4516" />
             </linearGradient>
           </defs>
           <path d="M126 45 Q 190 46, 258 47" stroke="url(#contrail2)" stroke-width="4" stroke-linecap="round" />
-          <!-- Wing & Tail -->
-          <path d="M90 40 L72 20 L65 21 L78 42 Z" fill="#94a3b8" />
-          <path d="M124 43 L135 16 L122 16 L108 42 Z" fill="#f59e0b" />
-          <!-- Fuselage -->
+          <path d="M90 40 L72 20 L65 21 L78 42 Z" fill="#8c7138" />
+          <path d="M124 43 L135 16 L122 16 L108 42 Z" fill="#9e1b24" />
           <path d="M128 44 C 98 38, 48 38, 22 46 C 15 48.5, 16 51, 24 53 C 50 56, 98 55, 128 49 Z" fill="url(#fuselage2)" />
-          <!-- Cockpit & Windows -->
-          <path d="M33 45 L24 47.5 L29 49 L35 47.5 Z" fill="#0f172a" />
-          <g fill="#1e293b" opacity="0.72">
+          <path d="M33 45 L24 47.5 L29 49 L35 47.5 Z" fill="#09090b" />
+          <g fill="#18181b" opacity="0.78">
             <rect x="48" y="44.5" width="3.2" height="2" rx="1" />
             <rect x="55" y="44.5" width="3.2" height="2" rx="1" />
             <rect x="62" y="44.5" width="3.2" height="2" rx="1" />
@@ -110,54 +104,53 @@
             <rect x="83" y="44.5" width="3.2" height="2" rx="1" />
             <rect x="90" y="44.5" width="3.2" height="2" rx="1" />
           </g>
-          <!-- Near Wing & Engine -->
-          <path d="M94 50 L120 75 L106 76 L76 51 Z" fill="#e2e8f0" />
-          <ellipse cx="94" cy="58" rx="7" ry="3.5" fill="#334155" />
+          <path d="M94 50 L120 75 L106 76 L76 51 Z" fill="#e6c273" />
+          <ellipse cx="94" cy="58" rx="7" ry="3.5" fill="#18181b" />
         </svg>
 
-        <!-- Symbolic Luxury Hotel Skyline (Bottom Left) -->
+        <!-- Symbolic Luxury Hotel Skyline (Bottom Left, Obsidian + Gold + Deep Red) -->
         <svg class="scene-layer scene-hotels" data-parallax="12" viewBox="0 0 460 320" fill="none">
-          <rect x="24" y="130" width="96" height="175" rx="8" fill="#131e33" stroke="rgba(245,158,11,0.35)" />
-          <rect x="132" y="65" width="142" height="240" rx="10" fill="#16243d" stroke="rgba(16,185,129,0.42)" />
-          <rect x="164" y="38" width="78" height="28" rx="6" fill="#1b2d4a" stroke="rgba(245,158,11,0.45)" />
-          <text x="203" y="57" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700" font-family="Space Grotesk, sans-serif">HOTEL ★</text>
-          <rect x="288" y="108" width="114" height="197" rx="8" fill="#111b2e" stroke="rgba(99,102,241,0.38)" />
-          <g fill="#f59e0b" fill-opacity="0.58">
-            <rect x="42" y="152" width="18" height="12" rx="2" />
-            <rect x="76" y="152" width="18" height="12" rx="2" />
-            <rect x="42" y="180" width="18" height="12" rx="2" />
-            <rect x="76" y="180" width="18" height="12" rx="2" />
-            <rect x="154" y="92" width="22" height="14" rx="2" />
-            <rect x="192" y="92" width="22" height="14" rx="2" />
-            <rect x="230" y="92" width="22" height="14" rx="2" />
-            <rect x="154" y="122" width="22" height="14" rx="2" />
-            <rect x="192" y="122" width="22" height="14" rx="2" />
-            <rect x="230" y="122" width="22" height="14" rx="2" />
+          <rect x="24" y="130" width="96" height="175" rx="6" fill="#0d0d10" stroke="rgba(230,194,115,0.3)" />
+          <rect x="132" y="65" width="142" height="240" rx="8" fill="#111115" stroke="rgba(230,194,115,0.42)" />
+          <rect x="164" y="38" width="78" height="28" rx="4" fill="#181312" stroke="rgba(158,27,36,0.75)" />
+          <text x="203" y="57" text-anchor="middle" fill="#faebc0" font-size="13" font-weight="700" font-family="Playfair Display, serif">HOTEL ★</text>
+          <rect x="288" y="108" width="114" height="197" rx="6" fill="#0c0c0f" stroke="rgba(230,194,115,0.28)" />
+          <g fill="#e6c273" fill-opacity="0.52">
+            <rect x="42" y="152" width="18" height="12" rx="1.5" />
+            <rect x="76" y="152" width="18" height="12" rx="1.5" />
+            <rect x="42" y="180" width="18" height="12" rx="1.5" />
+            <rect x="76" y="180" width="18" height="12" rx="1.5" />
+            <rect x="154" y="92" width="22" height="14" rx="1.5" />
+            <rect x="192" y="92" width="22" height="14" rx="1.5" />
+            <rect x="230" y="92" width="22" height="14" rx="1.5" />
+            <rect x="154" y="122" width="22" height="14" rx="1.5" />
+            <rect x="192" y="122" width="22" height="14" rx="1.5" />
+            <rect x="230" y="122" width="22" height="14" rx="1.5" />
           </g>
-          <path d="M180 305 L180 264 C180 252 226 252 226 264 L226 305 Z" fill="#f59e0b" fill-opacity="0.3" />
+          <path d="M180 305 L180 264 C180 252 226 252 226 264 L226 305 Z" fill="#9e1b24" fill-opacity="0.55" />
         </svg>
 
-        <!-- Symbolic Jewellery Diamond & Ring (Bottom Right) -->
+        <!-- Symbolic Jewellery Diamond & Ring (Bottom Right, Champagne Gold & Crimson Jewel) -->
         <svg class="scene-layer scene-jewellery" data-parallax="18" viewBox="0 0 340 300" fill="none">
           <g transform="translate(120, 32)">
-            <polygon points="48,0 132,0 168,46 90,140 12,46" fill="url(#diamondGrad)" stroke="#bae6fd" stroke-width="2" />
-            <polyline points="12,46 168,46" stroke="#e0f2fe" stroke-opacity="0.7" stroke-width="1.5" />
-            <polyline points="48,0 64,46 90,140 116,46 132,0" stroke="#e0f2fe" stroke-opacity="0.65" stroke-width="1.4" />
+            <polygon points="48,0 132,0 168,46 90,140 12,46" fill="url(#diamondGrad)" stroke="#faebc0" stroke-width="1.8" />
+            <polyline points="12,46 168,46" stroke="#faebc0" stroke-opacity="0.55" stroke-width="1.3" />
+            <polyline points="48,0 64,46 90,140 116,46 132,0" stroke="#e6c273" stroke-opacity="0.55" stroke-width="1.2" />
           </g>
           <g transform="translate(36, 156)">
             <ellipse cx="70" cy="70" rx="52" ry="42" stroke="url(#goldRing)" stroke-width="11" />
-            <polygon points="70,8 91,28 70,45 49,28" fill="#fef08a" stroke="#f59e0b" stroke-width="2" />
+            <polygon points="70,8 91,28 70,45 49,28" fill="#9e1b24" stroke="#faebc0" stroke-width="1.8" />
           </g>
           <defs>
             <linearGradient id="diamondGrad" x1="12" y1="0" x2="168" y2="140" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#38bdf8" stop-opacity="0.52" />
-              <stop offset="0.5" stop-color="#818cf8" stop-opacity="0.42" />
-              <stop offset="1" stop-color="#10b981" stop-opacity="0.34" />
+              <stop stop-color="#faebc0" stop-opacity="0.32" />
+              <stop offset="0.5" stop-color="#e6c273" stop-opacity="0.22" />
+              <stop offset="1" stop-color="#9e1b24" stop-opacity="0.35" />
             </linearGradient>
             <linearGradient id="goldRing" x1="18" y1="28" x2="122" y2="112" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#fef08a" />
-              <stop offset="0.5" stop-color="#f59e0b" />
-              <stop offset="1" stop-color="#b45309" />
+              <stop stop-color="#faebc0" />
+              <stop offset="0.5" stop-color="#e6c273" />
+              <stop offset="1" stop-color="#8b641d" />
             </linearGradient>
           </defs>
         </svg>
@@ -169,7 +162,7 @@
       <!-- Centered Welcome to Project X Hero -->
       <div class="hero-content">
         <div class="hero-eyebrow">
-          <span>✨ Smart Card Funding Engine</span>
+          <span>Private Card Intelligence</span>
         </div>
         <h2 class="hero-headline">
           Welcome to <span class="text-gradient">Project X</span>
@@ -185,9 +178,8 @@
         </div>
 
         <div class="canvas-controls">
-          <span class="canvas-hint">Move cursor or click to scatter coins &amp; notes</span>
+          <span class="canvas-hint">Move cursor or click anywhere to scatter coins &amp; notes</span>
           <div class="canvas-btn-group">
-            <button id="toggleRainBtn" type="button" class="btn btn-ghost btn-sm">Pause Rain</button>
             <button id="burstRainBtn" type="button" class="btn btn-ghost btn-sm">Make It Rain ✨</button>
           </div>
         </div>
@@ -276,6 +268,7 @@
         <a href="./advisor.html">Advisor Bot</a>
         <a href="./cards.html">Card Vault</a>
         <a href="./perks.html">Perks &amp; Simulator</a>
+        <a href="./logo-studio.html">Brand Logos</a>
       </div>
     </footer>
   </div>

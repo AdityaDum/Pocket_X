@@ -5,23 +5,14 @@ initSharedNav();
 
 const canvasApi = initWealthCanvas('wealthCanvas');
 
-const toggleRainBtn = document.getElementById('toggleRainBtn');
 const burstRainBtn = document.getElementById('burstRainBtn');
-
-if (toggleRainBtn && canvasApi) {
-  toggleRainBtn.addEventListener('click', () => {
-    const isRunning = canvasApi.toggleRain();
-    toggleRainBtn.textContent = isRunning ? 'Pause Rain' : 'Resume Rain';
-  });
-}
-
 if (burstRainBtn && canvasApi) {
   burstRainBtn.addEventListener('click', () => {
     canvasApi.burstCenter();
   });
 }
 
-// Gentle parallax movement on symbolic background SVG layers (airplane, hotels, jewellery)
+// Gentle parallax movement on symbolic background SVG layers (hotels, jewellery)
 const heroSection = document.getElementById('welcomeHero');
 const sceneLayers = document.querySelectorAll('[data-parallax]');
 
