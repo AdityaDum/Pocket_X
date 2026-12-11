@@ -134,7 +134,7 @@ export function initWealthCanvas(canvasId) {
     ctx.fill();
 
     ctx.fillStyle = isGold ? '#5a3d0a' : '#18181b';
-    ctx.font = `800 ${Math.round(13 * p.scale)}px "Plus Jakarta Sans", sans-serif`;
+    ctx.font = `800 ${Math.round(13 * p.scale)}px "Manrope", sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(isGold ? '$' : '₹', 0, 0.8);
@@ -192,7 +192,7 @@ export function initWealthCanvas(canvasId) {
     ctx.stroke();
 
     ctx.fillStyle = isDollar ? '#2d1e04' : '#fdf0d1';
-    ctx.font = `700 ${Math.round(7.5 * p.scale)}px "Plus Jakarta Sans", sans-serif`;
+    ctx.font = `700 ${Math.round(7.5 * p.scale)}px "Manrope", sans-serif`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     ctx.fillText(isDollar ? '100' : '500', -w / 2 + 4, -h / 2 + 3.5);
@@ -202,7 +202,7 @@ export function initWealthCanvas(canvasId) {
     ctx.fillText(isDollar ? '$100' : '₹500', w / 2 - 4, h / 2 - 3);
 
     ctx.fillStyle = isDollar ? '#3a2706' : '#f9e4ad';
-    ctx.font = `800 ${Math.round(9.5 * p.scale)}px "Plus Jakarta Sans", sans-serif`;
+    ctx.font = `800 ${Math.round(9.5 * p.scale)}px "Manrope", sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(isDollar ? '$' : '₹', -w * 0.04, 0.5);

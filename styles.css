@@ -14,9 +14,9 @@
   --red: #9e1b24;
   --red-bright: #c82330;
   --red-soft: rgba(158, 27, 36, 0.18);
-  --radius-lg: 14px;
-  --radius-md: 10px;
-  --radius-sm: 7px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 14px;
   --shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
 }
 
@@ -32,26 +32,14 @@ html, body {
     radial-gradient(circle at 90% 90%, rgba(158, 27, 36, 0.08), transparent 40%),
     var(--bg);
   color: var(--text);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   font-variant-numeric: tabular-nums;
   min-height: 100vh;
 }
 
 h1, h2, h3, .hero-headline {
-  font-family: 'Playfair Display', Georgia, serif;
-  margin: 0;
-  letter-spacing: -0.01em;
-}
-
-body.home-page {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-.home-page h1,
-.home-page h2,
-.home-page h3,
-.home-page .hero-headline {
   font-family: 'Cinzel', Georgia, serif;
+  margin: 0;
   letter-spacing: 0.02em;
 }
 
@@ -94,12 +82,12 @@ p {
 .brand-logo {
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: 14px;
   border: 1px solid var(--border-strong);
   background: linear-gradient(135deg, #15120d 0%, #09090b 60%, rgba(158, 27, 36, 0.45) 100%);
   color: var(--gold-bright);
   font-weight: 700;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Cinzel', Georgia, serif;
   font-size: 1.08rem;
   display: grid;
   place-items: center;
@@ -110,7 +98,7 @@ p {
 .brand-logo-img {
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: 14px;
   object-fit: cover;
   border: 1px solid var(--border-strong);
   display: block;
@@ -140,7 +128,7 @@ p {
   font-size: 0.85rem;
   font-weight: 600;
   padding: 8px 14px;
-  border-radius: 8px;
+  border-radius: 999px;
   border: 1px solid transparent;
   transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
@@ -167,8 +155,8 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 13px;
-  border-radius: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
   background: var(--gold-soft);
   border: 1px solid var(--border);
   color: var(--gold-bright);
@@ -360,8 +348,8 @@ input:focus, select:focus {
   justify-content: center;
   text-decoration: none;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  padding: 9px 15px;
+  border-radius: 999px;
+  padding: 9px 17px;
   font-size: 0.86rem;
   font-weight: 600;
   font-family: inherit;
@@ -379,9 +367,9 @@ input:focus, select:focus {
 }
 
 .btn-lg {
-  padding: 12px 22px;
+  padding: 12px 24px;
   font-size: 0.94rem;
-  border-radius: 9px;
+  border-radius: 999px;
 }
 
 .btn-sm {
@@ -437,7 +425,7 @@ input:focus, select:focus {
   background: var(--bg-card);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: 999px;
   padding: 6px 11px;
   font-size: 0.77rem;
   font-weight: 500;
@@ -515,8 +503,8 @@ input:focus, select:focus {
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
-  border-radius: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
   font-size: 0.71rem;
   font-weight: 600;
 }
@@ -581,8 +569,8 @@ input:focus, select:focus {
 
 /* Bot Panel */
 .bot-badge {
-  padding: 5px 10px;
-  border-radius: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
   background: var(--red-soft);
   border: 1px solid rgba(200, 35, 48, 0.4);
   color: var(--gold-bright);
@@ -632,7 +620,7 @@ input:focus, select:focus {
 }
 
 .verdict-card-name {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Cinzel', Georgia, serif;
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--gold-bright);
@@ -722,8 +710,8 @@ input:focus, select:focus {
 
 .msg {
   max-width: 90%;
-  padding: 10px 13px;
-  border-radius: 10px;
+  padding: 11px 15px;
+  border-radius: 18px;
   font-size: 0.87rem;
   line-height: 1.48;
 }
@@ -764,7 +752,7 @@ input:focus, select:focus {
 .welcome-hero {
   position: relative;
   min-height: 550px;
-  border-radius: 18px;
+  border-radius: 28px;
   overflow: hidden;
   border: 1px solid var(--border-strong);
   background:
@@ -838,26 +826,6 @@ input:focus, select:focus {
   }
 }
 
-.scene-hotels {
-  bottom: -10px;
-  left: 1.5%;
-  width: min(350px, 36vw);
-  opacity: 0.78;
-}
-
-.scene-jewellery {
-  bottom: 10px;
-  right: 2%;
-  width: min(320px, 34vw);
-  opacity: 0.82;
-  animation: gemFloat 7s ease-in-out infinite;
-}
-
-@keyframes gemFloat {
-  0%, 100% { translate: 0px 0px; }
-  50% { translate: 0px -8px; }
-}
-
 .wealth-canvas {
   position: absolute;
   inset: 0;
@@ -883,15 +851,15 @@ input:focus, select:focus {
   background: rgba(6, 6, 8, 0.72);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 24px;
   padding: 36px 32px;
 }
 
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  padding: 5px 14px;
-  border-radius: 6px;
+  padding: 6px 16px;
+  border-radius: 999px;
   background: var(--red-soft);
   border: 1px solid rgba(200, 35, 48, 0.42);
   color: var(--gold-bright);
@@ -970,7 +938,7 @@ input:focus, select:focus {
   color: var(--gold-bright);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 18px;
   padding: 12px 14px;
   font-size: 0.84rem;
   font-weight: 600;
@@ -1066,7 +1034,7 @@ input:focus, select:focus {
 }
 
 .step-num {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Cinzel', Georgia, serif;
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--red-bright);
@@ -1399,7 +1367,20 @@ input[type="range"] {
     grid-column: span 1;
   }
 
-  .hero-content {
+  .wealth-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: grab;
+}
+
+.wealth-canvas:active {
+  cursor: grabbing;
+}
+
+.hero-content {
     padding: 24px 18px;
   }
 
