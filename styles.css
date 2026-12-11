@@ -43,6 +43,18 @@ h1, h2, h3, .hero-headline {
   letter-spacing: -0.01em;
 }
 
+body.home-page {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.home-page h1,
+.home-page h2,
+.home-page h3,
+.home-page .hero-headline {
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.02em;
+}
+
 p {
   margin: 0;
 }
