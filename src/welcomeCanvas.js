@@ -1,6 +1,7 @@
 /**
- * Interactive raining & movable coins, dollar bills, and currency notes canvas.
- * Supports cursor repulsion/swirl, click bursts, and drag flinging.
+ * Interactive raining & movable realistic coins and currency notes canvas.
+ * Features brushed metallic coin shading, reeded edges, specular glint,
+ * banknote security stripes, and cursor/touch repulsion + click bursts.
  */
 export function initWealthCanvas(canvasId) {
   const canvas = document.getElementById(canvasId);
@@ -24,7 +25,7 @@ export function initWealthCanvas(canvasId) {
   };
 
   const particles = [];
-  const MAX_PARTICLES = 62;
+  const MAX_PARTICLES = 60;
 
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
@@ -38,21 +39,22 @@ export function initWealthCanvas(canvasId) {
 
   function createParticle(spawnAtTop = false, customX = null, customY = null, burst = false) {
     const roll = Math.random();
-    let kind = 'coin';
-    if (roll > 0.45 && roll <= 0.74) kind = 'dollar';
-    else if (roll > 0.74) kind = 'rupeeNote';
+    let kind = 'goldCoin';
+    if (roll > 0.36 && roll <= 0.52) kind = 'silverCoin';
+    else if (roll > 0.52 && roll <= 0.77) kind = 'dollar';
+    else if (roll > 0.77) kind = 'rupeeNote';
 
-    const scale = 0.78 + Math.random() * 0.55;
+    const scale = 0.8 + Math.random() * 0.52;
     return {
       kind,
       x: customX !== null ? customX : Math.random() * Math.max(width, 320),
-      y: customY !== null ? customY : spawnAtTop ? -40 - Math.random() * 140 : Math.random() * Math.max(height, 400),
-      vx: burst ? (Math.random() - 0.5) * 9 : (Math.random() - 0.5) * 0.7,
-      vy: burst ? -2 - Math.random() * 6 : 0.9 + Math.random() * 1.45,
+      y: customY !== null ? customY : spawnAtTop ? -50 - Math.random() * 140 : Math.random() * Math.max(height, 400),
+      vx: burst ? (Math.random() - 0.5) * 9 : (Math.random() - 0.5) * 0.65,
+      vy: burst ? -2.2 - Math.random() * 5.8 : 0.95 + Math.random() * 1.45,
       angle: Math.random() * Math.PI * 2,
-      spin: (Math.random() - 0.5) * 0.045,
+      spin: (Math.random() - 0.5) * 0.04,
       swayPhase: Math.random() * Math.PI * 2,
-      swaySpeed: 0.02 + Math.random() * 0.02,
+      swaySpeed: 0.018 + Math.random() * 0.02,
       scale,
       flipPhase: Math.random() * Math.PI * 2
     };
@@ -67,85 +69,158 @@ export function initWealthCanvas(canvasId) {
 
   function spawnBurst(x, y, count = 12) {
     for (let i = 0; i < count; i++) {
-      if (particles.length >= MAX_PARTICLES + 18) particles.shift();
+      if (particles.length >= MAX_PARTICLES + 16) particles.shift();
       particles.push(createParticle(false, x, y, true));
     }
   }
 
-  function drawCoin(p) {
-    const r = 13 * p.scale;
-    const squeeze = 0.45 + 0.55 * Math.abs(Math.cos(p.flipPhase));
+  function drawRealisticCoin(p, isGold) {
+    const r = 14.5 * p.scale;
+    const squeeze = 0.36 + 0.64 * Math.abs(Math.cos(p.flipPhase));
+    const edgeOffset = (1 - squeeze) * 4.5 * p.scale;
 
     ctx.save();
     ctx.translate(p.x, p.y);
-    ctx.rotate(p.angle * 0.25);
+    ctx.rotate(p.angle * 0.22);
+
+    // Subtle drop shadow
+    ctx.beginPath();
+    ctx.ellipse(2, 4, r * squeeze, r, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(2, 6, 23, 0.35)';
+    ctx.fill();
+
+    // 3D Coin rim thickness (milled edge)
+    if (edgeOffset > 0.4) {
+      ctx.beginPath();
+      ctx.ellipse(edgeOffset, 0, r * squeeze, r, 0, 0, Math.PI * 2);
+      ctx.fillStyle = isGold ? '#92400e' : '#475569';
+      ctx.fill();
+    }
+
     ctx.scale(squeeze, 1);
 
-    const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
-    grad.addColorStop(0, '#fef08a');
-    grad.addColorStop(0.55, '#f59e0b');
-    grad.addColorStop(1, '#b45309');
+    // Metallic face gradient
+    const faceGrad = ctx.createLinearGradient(-r, -r, r, r);
+    if (isGold) {
+      faceGrad.addColorStop(0, '#fef9c3');
+      faceGrad.addColorStop(0.28, '#fbbf24');
+      faceGrad.addColorStop(0.65, '#d97706');
+      faceGrad.addColorStop(1, '#78350f');
+    } else {
+      faceGrad.addColorStop(0, '#f8fafc');
+      faceGrad.addColorStop(0.32, '#cbd5e1');
+      faceGrad.addColorStop(0.7, '#94a3b8');
+      faceGrad.addColorStop(1, '#475569');
+    }
 
     ctx.beginPath();
     ctx.arc(0, 0, r, 0, Math.PI * 2);
-    ctx.fillStyle = grad;
+    ctx.fillStyle = faceGrad;
     ctx.fill();
+
+    // Outer reeded rim
     ctx.lineWidth = 1.6;
-    ctx.strokeStyle = 'rgba(254, 249, 195, 0.75)';
+    ctx.strokeStyle = isGold ? 'rgba(254, 249, 195, 0.85)' : 'rgba(248, 250, 252, 0.85)';
     ctx.stroke();
 
+    // Inner embossed ring
     ctx.beginPath();
-    ctx.arc(0, 0, r * 0.72, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(120, 53, 15, 0.45)';
-    ctx.lineWidth = 1;
+    ctx.arc(0, 0, r * 0.74, 0, Math.PI * 2);
+    ctx.strokeStyle = isGold ? 'rgba(120, 53, 15, 0.55)' : 'rgba(51, 65, 85, 0.55)';
+    ctx.lineWidth = 1.1;
     ctx.stroke();
 
-    ctx.fillStyle = '#78350f';
-    ctx.font = `800 ${Math.round(12 * p.scale)}px Space Grotesk, Inter, sans-serif`;
+    // Specular light sheen
+    const glintX = Math.sin(p.flipPhase) * r * 0.4;
+    const sheen = ctx.createLinearGradient(glintX - 6, -r, glintX + 6, r);
+    sheen.addColorStop(0, 'rgba(255,255,255,0)');
+    sheen.addColorStop(0.5, 'rgba(255,255,255,0.42)');
+    sheen.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.92, 0, Math.PI * 2);
+    ctx.fillStyle = sheen;
+    ctx.fill();
+
+    // Currency symbol
+    ctx.fillStyle = isGold ? '#78350f' : '#1e293b';
+    ctx.font = `800 ${Math.round(13 * p.scale)}px Space Grotesk, Inter, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('$', 0, 0.5);
+    ctx.fillText(isGold ? '$' : '₹', 0, 0.8);
 
     ctx.restore();
   }
 
-  function drawBanknote(p, isDollar) {
-    const w = 38 * p.scale;
-    const h = 19 * p.scale;
+  function drawRealisticBanknote(p, isDollar) {
+    const w = 46 * p.scale;
+    const h = 21 * p.scale;
+    const curlY = 0.65 + 0.35 * Math.sin(p.flipPhase);
 
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(p.angle);
-    ctx.scale(1, 0.72 + 0.28 * Math.sin(p.flipPhase));
+    ctx.scale(1, curlY);
 
-    const grad = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+    // Drop shadow
+    ctx.fillStyle = 'rgba(2, 6, 23, 0.32)';
+    ctx.beginPath();
+    ctx.roundRect(-w / 2 + 2, -h / 2 + 3, w, h, 3);
+    ctx.fill();
+
+    // Authentic paper base gradient
+    const noteGrad = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
     if (isDollar) {
-      grad.addColorStop(0, '#10b981');
-      grad.addColorStop(0.5, '#059669');
-      grad.addColorStop(1, '#047857');
+      noteGrad.addColorStop(0, '#d1fae5');
+      noteGrad.addColorStop(0.22, '#34d399');
+      noteGrad.addColorStop(0.65, '#059669');
+      noteGrad.addColorStop(1, '#064e3b');
     } else {
-      grad.addColorStop(0, '#6366f1');
-      grad.addColorStop(0.5, '#0d9488');
-      grad.addColorStop(1, '#0f766e');
+      noteGrad.addColorStop(0, '#e0e7ff');
+      noteGrad.addColorStop(0.25, '#818cf8');
+      noteGrad.addColorStop(0.65, '#0d9488');
+      noteGrad.addColorStop(1, '#115e59');
     }
 
     ctx.beginPath();
     ctx.roundRect(-w / 2, -h / 2, w, h, 3);
-    ctx.fillStyle = grad;
+    ctx.fillStyle = noteGrad;
     ctx.fill();
-    ctx.lineWidth = 1.2;
-    ctx.strokeStyle = isDollar ? 'rgba(167, 243, 208, 0.75)' : 'rgba(199, 210, 254, 0.75)';
+
+    // Intricate inner border frame
+    ctx.strokeStyle = isDollar ? 'rgba(6, 78, 59, 0.7)' : 'rgba(30, 27, 75, 0.55)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(-w / 2 + 2.5, -h / 2 + 2.5, w - 5, h - 5);
+
+    // Holographic security ribbon
+    ctx.fillStyle = isDollar ? 'rgba(167, 243, 208, 0.45)' : 'rgba(253, 230, 138, 0.5)';
+    ctx.fillRect(w * 0.14, -h / 2 + 2, 3.2 * p.scale, h - 4);
+
+    // Center portrait medallion oval
+    ctx.beginPath();
+    ctx.ellipse(-w * 0.04, 0, h * 0.3, h * 0.36, 0, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+    ctx.lineWidth = 0.8;
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
-    ctx.lineWidth = 0.8;
-    ctx.strokeRect(-w / 2 + 3, -h / 2 + 3, w - 6, h - 6);
+    // Corner denominations
+    ctx.fillStyle = '#062019';
+    ctx.font = `800 ${Math.round(7.5 * p.scale)}px Space Grotesk, sans-serif`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText(isDollar ? '100' : '500', -w / 2 + 4, -h / 2 + 3.5);
 
-    ctx.fillStyle = '#ecfdf5';
-    ctx.font = `700 ${Math.round(10 * p.scale)}px Space Grotesk, Inter, sans-serif`;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(isDollar ? '$100' : '₹500', w / 2 - 4, h / 2 - 3);
+
+    // Center watermark emblem
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.font = `800 ${Math.round(9.5 * p.scale)}px Space Grotesk, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(isDollar ? '$100' : '₹500', 0, 0.5);
+    ctx.fillText(isDollar ? '$' : '₹', -w * 0.04, 0.5);
 
     ctx.restore();
   }
@@ -158,22 +233,20 @@ export function initWealthCanvas(canvasId) {
 
       if (running) {
         p.swayPhase += p.swaySpeed;
-        p.flipPhase += 0.04;
+        p.flipPhase += 0.042;
         p.angle += p.spin;
 
-        // Gravity & gentle wind flutter
-        p.vy = Math.min(p.vy + 0.025, 3.1);
+        p.vy = Math.min(p.vy + 0.025, 3.0);
         p.vx *= 0.985;
-        p.x += p.vx + Math.sin(p.swayPhase) * (p.kind === 'coin' ? 0.35 : 0.85);
+        p.x += p.vx + Math.sin(p.swayPhase) * (p.kind.includes('Coin') ? 0.32 : 0.85);
         p.y += p.vy;
       }
 
-      // Movable pointer interaction (works even when rain is paused!)
       if (pointer.active) {
         const dx = p.x - pointer.x;
         const dy = p.y - pointer.y;
         const dist = Math.hypot(dx, dy);
-        const radius = pointer.down ? 145 : 105;
+        const radius = pointer.down ? 145 : 110;
         if (dist < radius && dist > 0.1) {
           const force = (1 - dist / radius) * (pointer.down ? 2.4 : 1.15);
           p.vx += (dx / dist) * force + pointer.vx * 0.08;
@@ -186,10 +259,9 @@ export function initWealthCanvas(canvasId) {
         }
       }
 
-      // Wrap horizontally or recycle at bottom
-      if (p.x < -50) p.x = width + 40;
-      if (p.x > width + 50) p.x = -40;
-      if (p.y > height + 50) {
+      if (p.x < -55) p.x = width + 45;
+      if (p.x > width + 55) p.x = -45;
+      if (p.y > height + 55) {
         if (particles.length > 42) {
           particles.splice(i, 1);
           continue;
@@ -197,8 +269,9 @@ export function initWealthCanvas(canvasId) {
         Object.assign(p, createParticle(true));
       }
 
-      if (p.kind === 'coin') drawCoin(p);
-      else drawBanknote(p, p.kind === 'dollar');
+      if (p.kind === 'goldCoin') drawRealisticCoin(p, true);
+      else if (p.kind === 'silverCoin') drawRealisticCoin(p, false);
+      else drawRealisticBanknote(p, p.kind === 'dollar');
     }
 
     pointer.vx *= 0.8;
@@ -224,8 +297,7 @@ export function initWealthCanvas(canvasId) {
     pointer.down = false;
   });
   host.addEventListener('mousedown', (e) => {
-    // Do not hijack clicks on buttons or links
-    if (e.target.closest('a, button, input, select')) return;
+    if (e.target.closest('a, button, input, select, summary')) return;
     pointer.down = true;
     updatePointer(e.clientX, e.clientY);
     spawnBurst(pointer.x, pointer.y, 10);

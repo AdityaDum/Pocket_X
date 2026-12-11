@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pocket X — Welcome | Spend Less, Fund More With Smart Card Perks</title>
+  <title>Pocket X — Home | Welcome to Project X</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -17,12 +17,12 @@
         <div class="brand-logo" aria-hidden="true">PX</div>
         <div>
           <h1 class="brand-title">Pocket X</h1>
-          <p class="brand-subtitle">Smart Credit Card Perks &amp; Expenditure Advisor</p>
+          <p class="brand-subtitle">Smart Credit Card Advisor</p>
         </div>
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="./index.html" class="nav-link is-active">Welcome</a>
+        <a href="./index.html" class="nav-link is-active">Home</a>
         <a href="./advisor.html" class="nav-link">Advisor Bot</a>
         <a href="./cards.html" class="nav-link">Card Vault</a>
         <a href="./perks.html" class="nav-link">Perks &amp; Simulator</a>
@@ -36,86 +36,125 @@
       </div>
     </header>
 
-    <!-- Animated Welcome Hero with Symbolic Background (Airplanes, Hotels, Jewellery) + Interactive Coins/Notes Canvas -->
+    <!-- Animated Home Hero: 2 Flying Airplanes + Hotels/Jewellery Scene + Realistic Raining Coins & Notes -->
     <section id="welcomeHero" class="welcome-hero">
-      <!-- Symbolic Illustrated Background Scene -->
       <div class="hero-scene" aria-hidden="true">
-        <!-- Airplane & Golden Flight Path -->
-        <svg class="scene-layer scene-airplane" data-parallax="18" viewBox="0 0 600 220" fill="none">
-          <path d="M24 175 C 165 130, 320 45, 555 58" stroke="url(#flightTrail)" stroke-width="2.5" stroke-dasharray="7 7" />
-          <g transform="translate(472, 26) rotate(-10)">
-            <path d="M52 24 L94 12 L88 26 L56 34 L68 58 L54 60 L38 38 L18 43 L14 55 L4 56 L8 38 L0 30 L12 26 L22 30 L42 25 L26 2 L40 0 Z" fill="url(#planeBody)" />
-            <circle cx="76" cy="21" r="2.2" fill="#fef08a" />
-          </g>
+        <!-- Realistic Flying Jet #1 (Left-to-Right High Cruise) -->
+        <svg class="flying-jet jet-one" viewBox="0 0 280 96" fill="none">
           <defs>
-            <linearGradient id="flightTrail" x1="24" y1="175" x2="555" y2="58" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#10b981" stop-opacity="0.1" />
-              <stop offset="0.55" stop-color="#f59e0b" stop-opacity="0.65" />
-              <stop offset="1" stop-color="#fef08a" stop-opacity="0.95" />
+            <linearGradient id="contrail1" x1="0" y1="48" x2="145" y2="48" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f8fafc" stop-opacity="0" />
+              <stop offset="1" stop-color="#e2e8f0" stop-opacity="0.55" />
             </linearGradient>
-            <linearGradient id="planeBody" x1="0" y1="0" x2="94" y2="60" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#f8fafc" />
-              <stop offset="1" stop-color="#94a3b8" />
+            <linearGradient id="fuselage1" x1="120" y1="30" x2="245" y2="62" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ffffff" />
+              <stop offset="0.65" stop-color="#cbd5e1" />
+              <stop offset="1" stop-color="#64748b" />
             </linearGradient>
           </defs>
+          <!-- Soft Vapor Contrail -->
+          <path d="M0 50 Q 75 49, 146 48" stroke="url(#contrail1)" stroke-width="5" stroke-linecap="round" />
+          <path d="M12 54 Q 82 53, 152 52" stroke="url(#contrail1)" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Far Wing & Tail -->
+          <path d="M188 42 L208 20 L216 21 L202 44 Z" fill="#94a3b8" />
+          <path d="M148 45 L136 16 L151 16 L168 44 Z" fill="#059669" />
+          <path d="M146 47 L132 54 L145 54 Z" fill="#64748b" />
+          <!-- Realistic Shaded Fuselage -->
+          <path d="M144 46 C 175 40, 228 40, 256 49 C 263 51.5, 263 54.5, 255 56 C 228 59, 178 58, 144 52 Z" fill="url(#fuselage1)" />
+          <!-- Cockpit & Cabin Windows -->
+          <path d="M244 47.5 L254 49.8 L249 51.5 L242 50 Z" fill="#0f172a" />
+          <g fill="#1e293b" opacity="0.72">
+            <rect x="172" y="47" width="3.5" height="2.2" rx="1" />
+            <rect x="179" y="47" width="3.5" height="2.2" rx="1" />
+            <rect x="186" y="47" width="3.5" height="2.2" rx="1" />
+            <rect x="193" y="47" width="3.5" height="2.2" rx="1" />
+            <rect x="200" y="47" width="3.5" height="2.2" rx="1" />
+            <rect x="207" y="47" width="3.5" height="2.2" rx="1" />
+            <rect x="214" y="47" width="3.5" height="2.2" rx="1" />
+            <rect x="221" y="47" width="3.5" height="2.2" rx="1" />
+            <rect x="228" y="47" width="3.5" height="2.2" rx="1" />
+          </g>
+          <!-- Near Swept Wing & Jet Engine -->
+          <path d="M184 53 L156 80 L170 81 L204 54 Z" fill="#e2e8f0" />
+          <ellipse cx="183" cy="61" rx="8" ry="4" fill="#334155" />
+          <ellipse cx="188" cy="61" rx="3" ry="3.5" fill="#94a3b8" />
         </svg>
 
-        <!-- Luxury Hotel Skyline & Resort -->
+        <!-- Realistic Flying Jet #2 (Right-to-Left Sweeping Jet) -->
+        <svg class="flying-jet jet-two" viewBox="0 0 260 88" fill="none">
+          <defs>
+            <linearGradient id="contrail2" x1="125" y1="44" x2="260" y2="44" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fde68a" stop-opacity="0.55" />
+              <stop offset="1" stop-color="#f59e0b" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="fuselage2" x1="20" y1="30" x2="140" y2="56" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#f8fafc" />
+              <stop offset="0.65" stop-color="#cbd5e1" />
+              <stop offset="1" stop-color="#475569" />
+            </linearGradient>
+          </defs>
+          <path d="M126 45 Q 190 46, 258 47" stroke="url(#contrail2)" stroke-width="4" stroke-linecap="round" />
+          <!-- Wing & Tail -->
+          <path d="M90 40 L72 20 L65 21 L78 42 Z" fill="#94a3b8" />
+          <path d="M124 43 L135 16 L122 16 L108 42 Z" fill="#f59e0b" />
+          <!-- Fuselage -->
+          <path d="M128 44 C 98 38, 48 38, 22 46 C 15 48.5, 16 51, 24 53 C 50 56, 98 55, 128 49 Z" fill="url(#fuselage2)" />
+          <!-- Cockpit & Windows -->
+          <path d="M33 45 L24 47.5 L29 49 L35 47.5 Z" fill="#0f172a" />
+          <g fill="#1e293b" opacity="0.72">
+            <rect x="48" y="44.5" width="3.2" height="2" rx="1" />
+            <rect x="55" y="44.5" width="3.2" height="2" rx="1" />
+            <rect x="62" y="44.5" width="3.2" height="2" rx="1" />
+            <rect x="69" y="44.5" width="3.2" height="2" rx="1" />
+            <rect x="76" y="44.5" width="3.2" height="2" rx="1" />
+            <rect x="83" y="44.5" width="3.2" height="2" rx="1" />
+            <rect x="90" y="44.5" width="3.2" height="2" rx="1" />
+          </g>
+          <!-- Near Wing & Engine -->
+          <path d="M94 50 L120 75 L106 76 L76 51 Z" fill="#e2e8f0" />
+          <ellipse cx="94" cy="58" rx="7" ry="3.5" fill="#334155" />
+        </svg>
+
+        <!-- Symbolic Luxury Hotel Skyline (Bottom Left) -->
         <svg class="scene-layer scene-hotels" data-parallax="12" viewBox="0 0 460 320" fill="none">
           <rect x="24" y="130" width="96" height="175" rx="8" fill="#131e33" stroke="rgba(245,158,11,0.35)" />
           <rect x="132" y="65" width="142" height="240" rx="10" fill="#16243d" stroke="rgba(16,185,129,0.42)" />
           <rect x="164" y="38" width="78" height="28" rx="6" fill="#1b2d4a" stroke="rgba(245,158,11,0.45)" />
           <text x="203" y="57" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700" font-family="Space Grotesk, sans-serif">HOTEL ★</text>
           <rect x="288" y="108" width="114" height="197" rx="8" fill="#111b2e" stroke="rgba(99,102,241,0.38)" />
-          <!-- Warm glowing hotel windows -->
-          <g fill="#f59e0b" fill-opacity="0.62">
+          <g fill="#f59e0b" fill-opacity="0.58">
             <rect x="42" y="152" width="18" height="12" rx="2" />
             <rect x="76" y="152" width="18" height="12" rx="2" />
             <rect x="42" y="180" width="18" height="12" rx="2" />
             <rect x="76" y="180" width="18" height="12" rx="2" />
-            <rect x="42" y="208" width="18" height="12" rx="2" />
-            <rect x="76" y="208" width="18" height="12" rx="2" />
             <rect x="154" y="92" width="22" height="14" rx="2" />
             <rect x="192" y="92" width="22" height="14" rx="2" />
             <rect x="230" y="92" width="22" height="14" rx="2" />
             <rect x="154" y="122" width="22" height="14" rx="2" />
             <rect x="192" y="122" width="22" height="14" rx="2" />
             <rect x="230" y="122" width="22" height="14" rx="2" />
-            <rect x="154" y="152" width="22" height="14" rx="2" />
-            <rect x="230" y="152" width="22" height="14" rx="2" />
           </g>
-          <g fill="#6ee7b7" fill-opacity="0.45">
-            <rect x="308" y="130" width="20" height="14" rx="2" />
-            <rect x="342" y="130" width="20" height="14" rx="2" />
-            <rect x="308" y="160" width="20" height="14" rx="2" />
-            <rect x="342" y="160" width="20" height="14" rx="2" />
-            <rect x="308" y="190" width="20" height="14" rx="2" />
-          </g>
-          <path d="M180 305 L180 264 C180 252 226 252 226 264 L226 305 Z" fill="#f59e0b" fill-opacity="0.32" />
+          <path d="M180 305 L180 264 C180 252 226 252 226 264 L226 305 Z" fill="#f59e0b" fill-opacity="0.3" />
         </svg>
 
-        <!-- Jewellery: Diamond & Gold Ring Motifs -->
-        <svg class="scene-layer scene-jewellery" data-parallax="22" viewBox="0 0 360 320" fill="none">
-          <!-- Faceted Diamond -->
-          <g transform="translate(135, 36)">
+        <!-- Symbolic Jewellery Diamond & Ring (Bottom Right) -->
+        <svg class="scene-layer scene-jewellery" data-parallax="18" viewBox="0 0 340 300" fill="none">
+          <g transform="translate(120, 32)">
             <polygon points="48,0 132,0 168,46 90,140 12,46" fill="url(#diamondGrad)" stroke="#bae6fd" stroke-width="2" />
             <polyline points="12,46 168,46" stroke="#e0f2fe" stroke-opacity="0.7" stroke-width="1.5" />
             <polyline points="48,0 64,46 90,140 116,46 132,0" stroke="#e0f2fe" stroke-opacity="0.65" stroke-width="1.4" />
-            <circle cx="24" cy="14" r="3" fill="#fef08a" />
-            <circle cx="158" cy="18" r="2.5" fill="#6ee7b7" />
           </g>
-          <!-- Gold Ring -->
-          <g transform="translate(42, 168)">
-            <ellipse cx="70" cy="70" rx="54" ry="44" stroke="url(#goldRing)" stroke-width="12" />
-            <polygon points="70,6 92,28 70,46 48,28" fill="#fef08a" stroke="#f59e0b" stroke-width="2" />
+          <g transform="translate(36, 156)">
+            <ellipse cx="70" cy="70" rx="52" ry="42" stroke="url(#goldRing)" stroke-width="11" />
+            <polygon points="70,8 91,28 70,45 49,28" fill="#fef08a" stroke="#f59e0b" stroke-width="2" />
           </g>
           <defs>
             <linearGradient id="diamondGrad" x1="12" y1="0" x2="168" y2="140" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#38bdf8" stop-opacity="0.55" />
-              <stop offset="0.5" stop-color="#818cf8" stop-opacity="0.45" />
-              <stop offset="1" stop-color="#10b981" stop-opacity="0.35" />
+              <stop stop-color="#38bdf8" stop-opacity="0.52" />
+              <stop offset="0.5" stop-color="#818cf8" stop-opacity="0.42" />
+              <stop offset="1" stop-color="#10b981" stop-opacity="0.34" />
             </linearGradient>
-            <linearGradient id="goldRing" x1="16" y1="26" x2="124" y2="114" gradientUnits="userSpaceOnUse">
+            <linearGradient id="goldRing" x1="18" y1="28" x2="122" y2="112" gradientUnits="userSpaceOnUse">
               <stop stop-color="#fef08a" />
               <stop offset="0.5" stop-color="#f59e0b" />
               <stop offset="1" stop-color="#b45309" />
@@ -124,30 +163,29 @@
         </svg>
       </div>
 
-      <!-- Interactive Movable Coins, Dollars & Notes Rain Canvas -->
+      <!-- Interactive Movable Realistic Coins & Notes Canvas -->
       <canvas id="wealthCanvas" class="wealth-canvas"></canvas>
 
-      <!-- Hero Foreground Content -->
+      <!-- Centered Welcome to Project X Hero -->
       <div class="hero-content">
         <div class="hero-eyebrow">
-          <span>✨ Interactive Wealth &amp; Card Perks Engine</span>
+          <span>✨ Smart Card Funding Engine</span>
         </div>
         <h2 class="hero-headline">
-          Let Your Cards Fund Your <span class="text-gradient">Flights, Hotels &amp; Luxury</span>
+          Welcome to <span class="text-gradient">Project X</span>
         </h2>
         <p class="hero-copy">
-          Every rupee you swipe should return cashback, bonus points, golden memberships, or lounge &amp; stay allowances.
-          <strong>Pocket X</strong> analyzes the cards in your wallet and tells you instantly which card pays for your lifestyle—so you spend less of your own money.
+          Why pay full price from your pocket? Route every flight, hotel, dining bill, and jewellery purchase to the right card—and let rewards, cashbacks &amp; golden memberships fund your lifestyle.
         </p>
 
         <div class="hero-cta-row">
-          <a href="./advisor.html" class="btn btn-primary btn-lg">Open Pocket X Bot →</a>
-          <a href="./cards.html" class="btn btn-accent btn-lg">Browse Card Vault</a>
-          <a href="./perks.html" class="btn btn-ghost btn-lg">Annual Savings Simulator</a>
+          <a href="./advisor.html" class="btn btn-primary btn-lg">Launch Advisor Bot →</a>
+          <a href="./cards.html" class="btn btn-accent btn-lg">Explore Card Vault</a>
+          <a href="./perks.html" class="btn btn-ghost btn-lg">Savings Simulator</a>
         </div>
 
         <div class="canvas-controls">
-          <span class="canvas-hint">Move your cursor or click anywhere to scatter coins, dollars &amp; notes</span>
+          <span class="canvas-hint">Move cursor or click to scatter coins &amp; notes</span>
           <div class="canvas-btn-group">
             <button id="toggleRainBtn" type="button" class="btn btn-ghost btn-sm">Pause Rain</button>
             <button id="burstRainBtn" type="button" class="btn btn-ghost btn-sm">Make It Rain ✨</button>
@@ -156,84 +194,85 @@
       </div>
     </section>
 
-    <!-- Symbolic Meaning Section: Why Pocket X -->
-    <section class="section-block">
-      <div class="section-heading">
-        <span class="section-kicker">Why Pocket X Exists</span>
-        <h2>Turn Everyday Swipes Into Funded Experiences</h2>
-        <p class="muted">
-          Instead of paying full cash out of pocket, route each payment to the card that unlocks the highest rewards, milestone vouchers, and tier privileges.
-        </p>
-      </div>
-
-      <div class="pillars-grid">
-        <a href="./advisor.html?category=flights&amount=18000&merchant=IndiGo" class="pillar-card">
-          <div class="pillar-icon">✈️</div>
-          <h3>Flights Funded by Points</h3>
-          <p>Use SmartBuy 5X–10X multipliers or airline transfer miles (HDFC Infinia, Axis Atlas, Amex Plat Travel) to earn up to 16.5% back on airfare.</p>
-          <span class="pillar-cta">Check best flight card →</span>
-        </a>
-
-        <a href="./advisor.html?category=hotels&amount=25000&merchant=Taj" class="pillar-card">
-          <div class="pillar-icon">🏨</div>
-          <h3>Luxury Hotels &amp; Taj Stays</h3>
-          <p>Unlock complimentary Taj Experiences vouchers, Club Marriott dining &amp; room perks, and up to 33% portal return on hotel bookings.</p>
-          <span class="pillar-cta">Check best hotel card →</span>
-        </a>
-
-        <a href="./advisor.html?category=jewellery&amount=50000&merchant=Tanishq" class="pillar-card">
-          <div class="pillar-icon">💎</div>
-          <h3>Jewellery &amp; High-Value Milestones</h3>
-          <p>Turn big jewellery &amp; luxury purchases into ₹10k+ milestone bonuses or 5% Tanishq NeuCoins instead of earning 0% on generic cards.</p>
-          <span class="pillar-cta">Check best jewellery card →</span>
-        </a>
-
-        <a href="./advisor.html?category=dining&amount=4200&merchant=Zomato" class="pillar-card">
-          <div class="pillar-icon">🍽️</div>
-          <h3>Dining &amp; Golden Memberships</h3>
-          <p>Capture up to 10% accelerated dining cashback, Swiggy One, Amex Gold Collection vouchers, and priority airport lounge access.</p>
-          <span class="pillar-cta">Check best dining card →</span>
-        </a>
-      </div>
+    <!-- Short, Neat Quick-Jump Strip -->
+    <section class="compact-strip">
+      <a href="./advisor.html?category=flights&amount=18000&merchant=IndiGo" class="quick-link-pill">✈️ Flights · Up to 16.5% back</a>
+      <a href="./advisor.html?category=hotels&amount=25000&merchant=Taj" class="quick-link-pill">🏨 Hotels · Taj &amp; Marriott Perks</a>
+      <a href="./advisor.html?category=jewellery&amount=50000&merchant=Tanishq" class="quick-link-pill">💎 Jewellery · 5%–7.5% Milestones</a>
+      <a href="./advisor.html?category=dining&amount=4200&merchant=Zomato" class="quick-link-pill">🍽️ Dining · Up to 10% Cashback</a>
     </section>
 
-    <!-- Detailed How It Works Walkthrough -->
-    <section class="section-block">
-      <div class="section-heading">
-        <span class="section-kicker">Three Simple Steps</span>
-        <h2>How Pocket X Protects Your Pocket</h2>
-      </div>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">01</div>
-          <h3>Add Your Cards by Name &amp; Type</h3>
-          <p>Select from 15+ Amex, HDFC, Axis, SBI, ICICI, HSBC &amp; Chase cards or add your own custom card with Visa, Mastercard, Amex, Diners, or RuPay perks.</p>
-          <a href="./cards.html" class="step-link">Explore Card Vault →</a>
+    <!-- Dropdown Buttons for Detailed Plans (Clean & Collapsed by Default) -->
+    <section class="dropdown-stack">
+      <details class="plan-dropdown">
+        <summary class="dropdown-trigger">
+          <span>How Project X Works — View 3-Step Plan</span>
+          <span class="dropdown-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="dropdown-body">
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">01</div>
+              <h3>Add Your Cards</h3>
+              <p>Pick your Amex, HDFC, Axis, SBI, ICICI, HSBC or custom cards by name and network.</p>
+              <a href="./cards.html" class="step-link">Open Card Vault →</a>
+            </div>
+            <div class="step-card">
+              <div class="step-num">02</div>
+              <h3>Ask Before You Pay</h3>
+              <p>Enter the spend amount &amp; merchant—Project X compares every card in your wallet.</p>
+              <a href="./advisor.html" class="step-link">Open Advisor Bot →</a>
+            </div>
+            <div class="step-card">
+              <div class="step-num">03</div>
+              <h3>Keep the Savings</h3>
+              <p>See exact ₹ return, memberships unlocked, and why the winner beats your other cards.</p>
+              <a href="./perks.html" class="step-link">Open Simulator →</a>
+            </div>
+          </div>
         </div>
+      </details>
 
-        <div class="step-card">
-          <div class="step-num">02</div>
-          <h3>Tell the Bot What You're Buying</h3>
-          <p>Type naturally (e.g. <em>"Paying ₹18,000 for IndiGo flights"</em>) or pick a category &amp; amount. Pocket X checks base rates, portals, and merchant boosts.</p>
-          <a href="./advisor.html" class="step-link">Try Pocket X Bot →</a>
+      <details class="plan-dropdown">
+        <summary class="dropdown-trigger">
+          <span>Detailed Funding Plan — Flights, Hotels &amp; Jewellery</span>
+          <span class="dropdown-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="dropdown-body">
+          <div class="pillars-grid">
+            <a href="./advisor.html?category=flights&amount=18000&merchant=IndiGo" class="pillar-card">
+              <div class="pillar-icon">✈️</div>
+              <h3>Flights</h3>
+              <p>SmartBuy 5X–10X points &amp; airline miles cut airfare cost dramatically.</p>
+              <span class="pillar-cta">Check flight card →</span>
+            </a>
+            <a href="./advisor.html?category=hotels&amount=25000&merchant=Taj" class="pillar-card">
+              <div class="pillar-icon">🏨</div>
+              <h3>Luxury Hotels</h3>
+              <p>Taj stay vouchers, Club Marriott perks, and high hotel portal multipliers.</p>
+              <span class="pillar-cta">Check hotel card →</span>
+            </a>
+            <a href="./advisor.html?category=jewellery&amount=50000&merchant=Tanishq" class="pillar-card">
+              <div class="pillar-icon">💎</div>
+              <h3>Jewellery</h3>
+              <p>Hit ₹4L milestones or earn 5% Tanishq NeuCoins instead of 0% rewards.</p>
+              <span class="pillar-cta">Check jewellery card →</span>
+            </a>
+            <a href="./advisor.html?category=dining&amount=4200&merchant=Zomato" class="pillar-card">
+              <div class="pillar-icon">🍽️</div>
+              <h3>Dining</h3>
+              <p>Capture up to 10% dining cashback and complimentary airport lounges.</p>
+              <span class="pillar-cta">Check dining card →</span>
+            </a>
+          </div>
         </div>
-
-        <div class="step-card">
-          <div class="step-num">03</div>
-          <h3>Swipe the Winner &amp; Keep the Perks</h3>
-          <p>See exact estimated ₹ savings, why the top card beats every other card in your wallet, and which memberships or lounge allowances get triggered.</p>
-          <a href="./perks.html" class="step-link">Run Savings Simulator →</a>
-        </div>
-      </div>
+      </details>
     </section>
 
     <footer class="site-footer">
-      <div>
-        <strong>Pocket X</strong> — Built to maximize cashbacks, bonus points, golden memberships &amp; travel allowances.
-      </div>
+      <div><strong>Pocket X</strong> · Project X Smart Card Advisor</div>
       <div class="footer-links">
-        <a href="./index.html">Welcome</a>
+        <a href="./index.html">Home</a>
         <a href="./advisor.html">Advisor Bot</a>
         <a href="./cards.html">Card Vault</a>
         <a href="./perks.html">Perks &amp; Simulator</a>

@@ -16,12 +16,12 @@
         <div class="brand-logo" aria-hidden="true">PX</div>
         <div>
           <h1 class="brand-title">Pocket X</h1>
-          <p class="brand-subtitle">See how much of your annual lifestyle gets funded by card rewards</p>
+          <p class="brand-subtitle">Annual Lifestyle Funding Simulator</p>
         </div>
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="./index.html" class="nav-link">Welcome</a>
+        <a href="./index.html" class="nav-link">Home</a>
         <a href="./advisor.html" class="nav-link">Advisor Bot</a>
         <a href="./cards.html" class="nav-link">Card Vault</a>
         <a href="./perks.html" class="nav-link is-active">Perks &amp; Simulator</a>
@@ -39,14 +39,14 @@
       <div>
         <span class="section-kicker">Lifestyle Funding Calculator</span>
         <h2>Annual Perks &amp; Savings Simulator</h2>
-        <p class="muted">Adjust your monthly spend across flights, hotels, dining, jewellery, and shopping to see how much your current Pocket X wallet saves you every year.</p>
+        <p class="muted">Adjust your monthly spend to see how much your wallet funds every year.</p>
       </div>
       <a href="./advisor.html" class="btn btn-accent">Ask Advisor Bot →</a>
     </section>
 
     <section class="sim-layout">
       <div class="panel">
-        <h3>Your Monthly Expenditure</h3>
+        <h3>Monthly Expenditure</h3>
         <div class="slider-group">
           <div class="slider-header">
             <label for="simFlights">✈️ Flights &amp; Airfare</label>
@@ -89,7 +89,7 @@
       </div>
 
       <div class="panel">
-        <h3>Projected Annual Funding From Your Wallet</h3>
+        <h3>Projected Annual Funding</h3>
         <div class="sim-stats-grid">
           <div class="sim-stat-card">
             <span class="muted">Total Annual Spend</span>
@@ -109,14 +109,23 @@
           </div>
         </div>
 
-        <div id="simBreakdown" class="sim-breakdown"></div>
+        <!-- Dropdown Button for Detailed Category Breakdown -->
+        <details class="plan-dropdown">
+          <summary class="dropdown-trigger">
+            <span>Detailed Annual Card-by-Card Plan</span>
+            <span class="dropdown-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="dropdown-body">
+            <div id="simBreakdown" class="sim-breakdown"></div>
+          </div>
+        </details>
       </div>
     </section>
 
     <footer class="site-footer">
-      <div><strong>Pocket X</strong> — Maximize every payment with the right card.</div>
+      <div><strong>Pocket X</strong> · Project X Smart Card Advisor</div>
       <div class="footer-links">
-        <a href="./index.html">Welcome</a>
+        <a href="./index.html">Home</a>
         <a href="./advisor.html">Advisor Bot</a>
         <a href="./cards.html">Card Vault</a>
         <a href="./perks.html">Perks &amp; Simulator</a>

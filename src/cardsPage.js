@@ -66,6 +66,7 @@ function renderVault() {
   vaultGrid.innerHTML = filtered
     .map((card) => {
       const added = isInWallet(card);
+      const topHighlight = card.memberships[0] || card.allowances[0] || card.focus;
       return `
         <article class="vault-card ${added ? 'is-in-wallet' : ''}">
           <div class="vault-card-top">
@@ -86,30 +87,41 @@ function renderVault() {
             </button>
           </div>
 
-          <div class="vault-rates-grid">
-            <div><span>✈️ Flights</span><strong>${card.rates.flights}%</strong></div>
-            <div><span>🏨 Hotels</span><strong>${card.rates.hotels}%</strong></div>
-            <div><span>🍽️ Dining</span><strong>${card.rates.dining}%</strong></div>
-            <div><span>💎 Jewellery</span><strong>${card.rates.jewellery}%</strong></div>
-            <div><span>🛍️ Shopping</span><strong>${card.rates.shopping}%</strong></div>
-            <div><span>⚡ Utilities</span><strong>${card.rates.utilities}%</strong></div>
-          </div>
+          <p class="vault-short-perk">${escapeHtml(topHighlight)}</p>
 
-          <div class="vault-section">
-            <div class="vault-label">Golden Memberships &amp; Tiers</div>
-            <ul class="vault-list">
-              ${card.memberships.map((m) => `<li>${escapeHtml(m)}</li>`).join('')}
-            </ul>
-          </div>
+          <!-- Dropdown Button for Detailed Plan & Rates -->
+          <details class="plan-dropdown">
+            <summary class="dropdown-trigger">
+              <span>View Reward Rates &amp; Detailed Plan</span>
+              <span class="dropdown-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="dropdown-body">
+              <div class="vault-rates-grid">
+                <div><span>✈️ Flights</span><strong>${card.rates.flights}%</strong></div>
+                <div><span>🏨 Hotels</span><strong>${card.rates.hotels}%</strong></div>
+                <div><span>🍽️ Dining</span><strong>${card.rates.dining}%</strong></div>
+                <div><span>💎 Jewellery</span><strong>${card.rates.jewellery}%</strong></div>
+                <div><span>🛍️ Shopping</span><strong>${card.rates.shopping}%</strong></div>
+                <div><span>⚡ Utilities</span><strong>${card.rates.utilities}%</strong></div>
+              </div>
 
-          <div class="vault-section">
-            <div class="vault-label">Allowances &amp; Bonus Perks</div>
-            <ul class="vault-list">
-              ${card.allowances.map((a) => `<li>${escapeHtml(a)}</li>`).join('')}
-            </ul>
-          </div>
+              <div class="vault-section">
+                <div class="vault-label">Golden Memberships &amp; Tiers</div>
+                <ul class="vault-list">
+                  ${card.memberships.map((m) => `<li>${escapeHtml(m)}</li>`).join('')}
+                </ul>
+              </div>
 
-          <div class="vault-tip">${escapeHtml(card.tip)}</div>
+              <div class="vault-section">
+                <div class="vault-label">Allowances &amp; Bonus Perks</div>
+                <ul class="vault-list">
+                  ${card.allowances.map((a) => `<li>${escapeHtml(a)}</li>`).join('')}
+                </ul>
+              </div>
+
+              <div class="vault-tip">${escapeHtml(card.tip)}</div>
+            </div>
+          </details>
         </article>
       `;
     })
