@@ -6,7 +6,7 @@ import {
   parseSpendScenario
 } from './botEngine.js';
 
-const STORAGE_KEY = 'pocket_freind_wallet_v1';
+const STORAGE_KEY = 'pocket_x_wallet_v1';
 
 const POPULAR_CHIP_IDS = [
   'hdfc-infinia',
@@ -461,6 +461,6 @@ loadWallet();
 renderAll();
 appendChatMessage(
   'bot',
-  `Welcome to <strong>Pocket Freind</strong>! Your starter wallet is loaded with 3 cards. Ask me something like <em>"Which card for ₹18,000 IndiGo flight?"</em> or add your own cards by name &amp; type on the left.`
+  `Welcome to <strong>Pocket X</strong>! Your starter wallet is loaded with 3 cards. Ask me something like <em>"Which card for ₹18,000 IndiGo flight?"</em> or add your own cards by name &amp; type on the left.`
 );
 runRecommendation({ category: 'flights', amount: 18000, merchant: 'IndiGo' }, null);
