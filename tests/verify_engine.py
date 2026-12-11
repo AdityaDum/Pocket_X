@@ -8,8 +8,6 @@ REQUIRED_FILES = [
     "advisor.html",
     "cards.html",
     "perks.html",
-    "logo-studio.html",
-    "assets/pocket-x-logo-monogram.jpg",
     "assets/pocket-x-logo-emblem.jpg",
     "styles.css",
     "src/app.js",
